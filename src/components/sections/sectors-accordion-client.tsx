@@ -8,19 +8,21 @@ import {
 const accordionItems: AccordionSector[] = [
   {
     id: "power-energy",
-    title: "Power & Energy",
+    title: "Wires, Cables & Electricals",
+     
     imageSrc: "/images/gallery/2025/img-1.png",
     alt: "Power and energy equipment displays at the Nepal Electric, Power and Lights Expo exhibition floor",
   },
   {
     id: "transmission-distribution",
-    title: "Transmission & Distribution",
+ 
+    title: "Power & Energy",
     imageSrc: "/images/gallery/2025/img-2.png",
     alt: "Transmission and distribution equipment stands and visitor engagement at the expo",
   },
   {
     id: "wires-cables",
-    title: "Wires, Cables & Electricals",
+      title: "Transmission & Distribution",
     imageSrc: "/images/gallery/2025/img-3.png",
     alt: "Wires, cables and electrical components on display at exhibitor stands",
   },

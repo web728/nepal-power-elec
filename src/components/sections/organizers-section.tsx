@@ -29,6 +29,24 @@ interface PartnerLogo {
   offsetY?: number;
 }
 
+
+
+const concurrentShowLogos = [
+  {
+    id: 1,
+    name: "Home Appliances Concurrent Event",
+    src: "/logo/concurrent-event.png",
+  },
+  {
+    id: 2,
+    name: "Nepal Electrical Show",
+    src: "/logo/nepal-elec.png",
+  },
+];
+
+
+
+
 // ========================================================
 // 1. SUPPORTED BY LOGOS (PATRONS) INDIVIDUAL SCALES
 // ========================================================
@@ -296,6 +314,52 @@ export function OrganizersSection({
       className="relative overflow-hidden bg-slate-50 py-10 sm:py-16 lg:py-24"
     >
       <Container className="px-3 sm:px-6 lg:px-8">
+
+
+        
+{/* ================= CONCURRENT SHOW SECTION ================= */}
+{showSupportedBy && (
+  <div className="mb-12 sm:mb-16 lg:mb-20">
+    {/* Section Heading */}
+    <div className="text-center">
+      <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.2em] text-teal-600 sm:text-xs">
+        Explore More Events
+      </p>
+
+      <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl lg:text-4xl">
+        Concurrent Shows
+      </h2>
+
+      <div className="mx-auto mt-4 h-1 w-16 rounded-full bg-teal-500" />
+    </div>
+
+    {/* Two Concurrent Show Logos */}
+    <div className="mx-auto mt-7 grid max-w-3xl grid-cols-2 items-stretch gap-3 sm:mt-10 sm:gap-6 lg:gap-8">
+      {concurrentShowLogos.map((show) => (
+        <div
+          key={show.id}
+          className="group flex min-w-0 flex-col items-center justify-center rounded-xl border border-slate-200/80 bg-white p-3 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-teal-500/40 hover:shadow-lg sm:rounded-2xl sm:p-6"
+        >
+          <div className="relative h-24 w-full sm:h-36 lg:h-40">
+            <Image
+              src={show.src}
+              alt={show.name}
+              fill
+              sizes="(max-width: 640px) 45vw, (max-width: 1024px) 40vw, 350px"
+              className="object-contain transition-transform duration-300 group-hover:scale-105"
+            />
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+)}
+
+ 
+
+
+
+
         {/* ================= SUPPORTED BY SECTION ================= */}
         {showSupportedBy && (
           <div className="mb-10 sm:mb-20">

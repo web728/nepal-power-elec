@@ -16,6 +16,7 @@ if (typeof window !== "undefined") {
 interface OrganizersSectionProps {
   showSupportedBy?: boolean;
   showMediaPartners?: boolean;
+  showParticipants?: boolean;
 }
 
 interface PartnerLogo {
@@ -23,13 +24,11 @@ interface PartnerLogo {
   name: string;
   src: string;
   url?: string;
-  scale?: number;       // desktop/tablet scale
+  scale?: number; // desktop/tablet scale
   mobileScale?: number; // optional override for mobile only
   offsetX?: number;
   offsetY?: number;
 }
-
-
 
 const concurrentShowLogos = [
   {
@@ -44,8 +43,14 @@ const concurrentShowLogos = [
   },
 ];
 
-
-
+// ========================================================
+// 0. PARTICIPANTS LOGOS (Artboard-1.png -> Artboard-20.png)
+// ========================================================
+const participantLogos = Array.from({ length: 20 }, (_, i) => ({
+  id: i + 1,
+  name: `Participant ${i + 1}`,
+  src: `/logo/Artboard-${i + 1}.png`,
+}));
 
 // ========================================================
 // 1. SUPPORTED BY LOGOS (PATRONS) INDIVIDUAL SCALES
@@ -95,8 +100,6 @@ const supportedByLogos: PartnerLogo[] = [
   },
 ];
 
-
-
 // ========================================================
 // 2. MEDIA PARTNER LOGOS (8 LOGOS -> 5 top row, 3 bottom row)
 // ========================================================
@@ -105,23 +108,20 @@ const mediaPartnerLogos: PartnerLogo[] = [
     id: 1,
     name: "Media Partner 1",
     src: "/logo/lighting_world.jpeg",
-    // url: "https://example.com",
     scale: 0.8,
-    mobileScale: 0.8, // 0.2 kam mobile pe
+    mobileScale: 0.8,
   },
   {
     id: 2,
     name: "Media Partner 2",
     src: "/logo/electrical.jpeg",
-    // url: "https://example.com",
     scale: 0.8,
-    mobileScale: 0.8, // 0.2 kam mobile pe
+    mobileScale: 0.8,
   },
   {
     id: 3,
     name: "Media Partner 3",
     src: "/logo/11.png",
-    // url: "https://example.com",
     scale: 2.1,
     offsetX: 0,
     offsetY: -5,
@@ -130,7 +130,6 @@ const mediaPartnerLogos: PartnerLogo[] = [
     id: 4,
     name: "Media Partner 4",
     src: "/logo/22.png",
-    // url: "https://example.com",
     scale: 2.3,
   },
   {
@@ -144,21 +143,18 @@ const mediaPartnerLogos: PartnerLogo[] = [
     id: 6,
     name: "Media Partner 6",
     src: "/logo/30.png",
-    // url: "https://example.com",
     scale: 2.3,
   },
   {
     id: 7,
     name: "Media Partner 7",
     src: "/logo/40.png",
-    // url: "https://example.com",
     scale: 2.5,
   },
   {
     id: 8,
     name: "Media Partner 8",
     src: "/logo/66.png",
-    // url: "https://example.com",
     scale: 2.5,
     offsetX: 0,
     offsetY: -12,
@@ -177,11 +173,30 @@ const organizerScales: Record<string, number> = {
 export function OrganizersSection({
   showSupportedBy = true,
   showMediaPartners = true,
+  showParticipants = true,
 }: OrganizersSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
+      if (showParticipants) {
+        gsap.fromTo(
+          ".anim-participants-head",
+          { opacity: 0, y: 20 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.5,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: ".anim-participants-head",
+              start: "top 85%",
+              toggleActions: "play none none none",
+            },
+          }
+        );
+      }
+
       if (showSupportedBy) {
         gsap.fromTo(
           ".anim-patrons-head",
@@ -306,59 +321,55 @@ export function OrganizersSection({
     }, sectionRef);
 
     return () => ctx.revert();
-  }, [showSupportedBy, showMediaPartners]);
+  }, [showSupportedBy, showMediaPartners, showParticipants]);
 
   return (
     <section
       ref={sectionRef}
       className="relative overflow-hidden bg-slate-50 py-10 sm:py-16 lg:py-24"
     >
+       
+
       <Container className="px-3 sm:px-6 lg:px-8">
+        {/* ================= CONCURRENT SHOW SECTION ================= */}
+        {showSupportedBy && (
+          <div className="mb-12 sm:mb-16 lg:mb-20">
+            {/* Section Heading */}
+            <div className="text-center">
+              <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.2em] text-teal-600 sm:text-xs">
+                Explore More Events
+              </p>
 
+              <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl lg:text-4xl">
+                Concurrent Shows
+              </h2>
 
-        
-{/* ================= CONCURRENT SHOW SECTION ================= */}
-{showSupportedBy && (
-  <div className="mb-12 sm:mb-16 lg:mb-20">
-    {/* Section Heading */}
-    <div className="text-center">
-      <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.2em] text-teal-600 sm:text-xs">
-        Explore More Events
-      </p>
+              <div className="mx-auto mt-4 h-1 w-16 rounded-full bg-teal-500" />
+            </div>
 
-      <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl lg:text-4xl">
-        Concurrent Shows
-      </h2>
-
-      <div className="mx-auto mt-4 h-1 w-16 rounded-full bg-teal-500" />
-    </div>
-
-    {/* Two Concurrent Show Logos */}
-    <div className="mx-auto mt-7 grid max-w-3xl grid-cols-2 items-stretch gap-3 sm:mt-10 sm:gap-6 lg:gap-8">
-      {concurrentShowLogos.map((show) => (
-        <div
-          key={show.id}
-          className="group flex min-w-0 flex-col items-center justify-center rounded-xl border border-slate-200/80 bg-white p-3 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-teal-500/40 hover:shadow-lg sm:rounded-2xl sm:p-6"
-        >
-          <div className="relative h-24 w-full sm:h-36 lg:h-40">
-            <Image
-              src={show.src}
-              alt={show.name}
-              fill
-              sizes="(max-width: 640px) 45vw, (max-width: 1024px) 40vw, 350px"
-              className="object-contain transition-transform duration-300 group-hover:scale-105"
-            />
+            {/* Two Concurrent Show Logos */}
+            <div className="mx-auto mt-7 grid max-w-3xl grid-cols-2 items-stretch gap-3 sm:mt-10 sm:gap-6 lg:gap-8">
+              {concurrentShowLogos.map((show) => (
+                <div
+                  key={show.id}
+                  className="group flex min-w-0 flex-col items-center justify-center rounded-xl border border-slate-200/80 bg-white p-3 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-teal-500/40 hover:shadow-lg sm:rounded-2xl sm:p-6"
+                >
+                  <div className="relative h-24 w-full sm:h-36 lg:h-40">
+                    <Image
+                      src={show.src}
+                      alt={show.name}
+                      fill
+                      sizes="(max-width: 640px) 45vw, (max-width: 1024px) 40vw, 350px"
+                      className="object-contain transition-transform duration-300 group-hover:scale-105"
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
-      ))}
-    </div>
-  </div>
-)}
+        )}
 
- 
-
-
-
+      
 
         {/* ================= SUPPORTED BY SECTION ================= */}
         {showSupportedBy && (
@@ -373,48 +384,47 @@ export function OrganizersSection({
             </div>
 
             {/* Logo Grid - 3 columns for desktop/tablet, 2 for mobile */}
-         {/* Logo Grid - 3 columns for desktop/tablet, 2 for mobile */}
-<div className="mx-auto mt-6 sm:mt-10 grid max-w-3xl grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:gap-6">
-  {supportedByLogos.map((logo) => {
-    const isLink = Boolean(logo.url);
-    const CardWrapper = isLink ? "a" : "div";
-    const wrapperProps = isLink
-      ? {
-          href: logo.url,
-          target: "_blank",
-          rel: "noopener noreferrer",
-          title: `Visit ${logo.name}`,
-        }
-      : {};
+            <div className="mx-auto mt-6 sm:mt-10 grid max-w-3xl grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:gap-6">
+              {supportedByLogos.map((logo) => {
+                const isLink = Boolean(logo.url);
+                const CardWrapper = isLink ? "a" : "div";
+                const wrapperProps = isLink
+                  ? {
+                      href: logo.url,
+                      target: "_blank",
+                      rel: "noopener noreferrer",
+                      title: `Visit ${logo.name}`,
+                    }
+                  : {};
 
-    return (
-      <CardWrapper
-        key={logo.id}
-        {...wrapperProps}
-        className="anim-patron-card group col-span-1 flex flex-col items-center justify-between rounded-xl border border-slate-200/80 bg-white p-3 sm:p-4 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-teal-500/40 hover:shadow-md"
-      >
-        {/* Image Wrapper */}
-        <div className="relative flex h-16 sm:h-20 w-full items-center justify-center p-1">
-          <Image
-            src={logo.src}
-            alt={logo.name}
-            fill
-            className="object-contain transition-transform duration-300 group-hover:scale-105"
-            style={{
-              transform: `scale(${logo.scale ?? 1})`,
-            }}
-            sizes="(max-width: 640px) 40vw, (max-width: 1024px) 30vw, 200px"
-          />
-        </div>
+                return (
+                  <CardWrapper
+                    key={logo.id}
+                    {...wrapperProps}
+                    className="anim-patron-card group col-span-1 flex flex-col items-center justify-between rounded-xl border border-slate-200/80 bg-white p-3 sm:p-4 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-teal-500/40 hover:shadow-md"
+                  >
+                    {/* Image Wrapper */}
+                    <div className="relative flex h-16 sm:h-20 w-full items-center justify-center p-1">
+                      <Image
+                        src={logo.src}
+                        alt={logo.name}
+                        fill
+                        className="object-contain transition-transform duration-300 group-hover:scale-105"
+                        style={{
+                          transform: `scale(${logo.scale ?? 1})`,
+                        }}
+                        sizes="(max-width: 640px) 40vw, (max-width: 1024px) 30vw, 200px"
+                      />
+                    </div>
 
-        {/* Text Name below Image */}
-        <span className="mt-2 text-center text-xs font-semibold uppercase tracking-wider text-slate-700 group-hover:text-teal-600 line-clamp-2">
-          {logo.name}
-        </span>
-      </CardWrapper>
-    );
-  })}
-</div>
+                    {/* Text Name below Image */}
+                    <span className="mt-2 text-center text-xs font-semibold uppercase tracking-wider text-slate-700 group-hover:text-teal-600 line-clamp-2">
+                      {logo.name}
+                    </span>
+                  </CardWrapper>
+                );
+              })}
+            </div>
           </div>
         )}
 
@@ -472,7 +482,59 @@ export function OrganizersSection({
                     </div>
                   </CardWrapper>
                 );
-              })} 
+              })}
+            </div>
+          </div>
+        )}
+
+          {/* ================= PARTICIPANTS SECTION (INFINITE MARQUEE) ================= */}
+        {showParticipants && (
+          <div className="mb-10 sm:mb-20">
+            <div className="anim-participants-head text-center">
+              <SectionHeading
+                eyebrow="Exhibitors"
+                title="Participants"
+                align="center"
+                className="mx-auto"
+              />
+            </div>
+
+            <div
+              className="participants-marquee relative mt-6 overflow-hidden sm:mt-10"
+              style={{
+                maskImage:
+                  "linear-gradient(to right, transparent, black 8%, black 92%, transparent)",
+                WebkitMaskImage:
+                  "linear-gradient(to right, transparent, black 8%, black 92%, transparent)",
+              }}
+            >
+              {/* Track has 2 identical sets -> translateX(-50%) loops seamlessly */}
+              <div className="participants-track flex w-max items-center">
+                {[0, 1].map((setIndex) => (
+                  <div
+                    key={setIndex}
+                    className="flex shrink-0 items-center gap-3 pr-3 sm:gap-5 sm:pr-5"
+                    aria-hidden={setIndex === 1}
+                  >
+                    {participantLogos.map((logo) => (
+                      <div
+                        key={`${setIndex}-${logo.id}`}
+                        className="flex h-20 w-36 shrink-0 items-center justify-center rounded-xl border border-slate-200/80 bg-white p-3 shadow-xs sm:h-24 sm:w-44 sm:p-4"
+                      >
+                        <div className="relative h-full w-full">
+                          <Image
+                            src={logo.src}
+                            alt={setIndex === 0 ? logo.name : ""}
+                            fill
+                            className="object-contain"
+                            sizes="(max-width: 640px) 144px, 176px"
+                          />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         )}

@@ -50,7 +50,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *:not(.participants-track) {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
@@ -184,5 +184,23 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .animate-marquee-slow:hover {
+  animation-play-state: paused;
+}
+/* ── Participants marquee (right → left, infinite) ── */
+@keyframes participants-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.participants-track {
+  animation: participants-marquee 45s linear infinite;
+  will-change: transform;
+}
+
+.participants-marquee:hover .participants-track {
   animation-play-state: paused;
 }

@@ -56,34 +56,36 @@ const participantLogos = Array.from({ length: 20 }, (_, i) => ({
 // 1. SUPPORTED BY LOGOS (PATRONS) INDIVIDUAL SCALES
 // ========================================================
 const supportedByLogos: PartnerLogo[] = [
-  {
+
+   {
     id: 1,
+    name: "SOCIETY OF ELECTRICAL ENGINEERS, NEPAL",
+    src: "/logo/60.png",
+    url: "https://seen.org.np/",
+    scale: 1,
+  },
+  {
+    id: 2,
     name: "NEPAL CHAMBER OF COMMERCE",
     src: "/logo/nepal-chamber.png",
     url: "https://ncc.org.np/",
     scale: 1.1,
   },
   {
-    id: 2,
+    id: 3,
     name: "NEPAL ENGINEER’S ASSOCIATION",
     src: "/logo/nepal-logo.png",
     url: "https://www.neanepal.org.np/",
     scale: 1,
   },
   {
-    id: 3,
+    id: 4,
     name: "INDEPENDENT POWER PRODUCERS’ ASSOCIATION, NEPAL",
     src: "/logo/IPPAN-New-Logo.png",
     url: "https://www.ippan.org.np/",
     scale: 0.6,
   },
-  {
-    id: 4,
-    name: "SOCIETY OF ELECTRICAL ENGINEERS, NEPAL",
-    src: "/logo/60.png",
-    url: "https://seen.org.np/",
-    scale: 1,
-  },
+ 
   {
     id: 5,
     name: "SOCIETY OF CONSULTING ARCHITECTURAL & ENGINEERING FIRMS, NEPAL",

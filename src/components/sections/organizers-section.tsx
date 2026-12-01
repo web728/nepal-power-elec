@@ -31,15 +31,16 @@ interface PartnerLogo {
 }
 
 const concurrentShowLogos = [
+  
   {
     id: 1,
-    name: "Home Appliances Concurrent Event",
-    src: "/logo/concurrent-event.png",
+    name: "Nepal Electrical Show",
+    src: "/logo/nepal-elec.png",
   },
   {
     id: 2,
-    name: "Nepal Electrical Show",
-    src: "/logo/nepal-elec.png",
+    name: "Home Appliances Concurrent Event",
+    src: "/logo/concurrent-event.png",
   },
 ];
 
@@ -56,13 +57,12 @@ const participantLogos = Array.from({ length: 20 }, (_, i) => ({
 // 1. SUPPORTED BY LOGOS (PATRONS) INDIVIDUAL SCALES
 // ========================================================
 const supportedByLogos: PartnerLogo[] = [
-
-   {
+  {
     id: 1,
-    name: "SOCIETY OF ELECTRICAL ENGINEERS, NEPAL",
-    src: "/logo/60.png",
-    url: "https://seen.org.np/",
-    scale: 1,
+    name: "NEPAL Electricity Authority",
+    src: "/logo/nea-logo.png",
+    url: "https://nea.org.np/en",
+    scale: 1.1,
   },
   {
     id: 2,
@@ -85,16 +85,22 @@ const supportedByLogos: PartnerLogo[] = [
     url: "https://www.ippan.org.np/",
     scale: 0.6,
   },
- 
   {
     id: 5,
+    name: "SOCIETY OF ELECTRICAL ENGINEERS, NEPAL",
+    src: "/logo/60.png",
+    url: "https://seen.org.np/",
+    scale: 1,
+  },
+  {
+    id: 6,
     name: "SOCIETY OF CONSULTING ARCHITECTURAL & ENGINEERING FIRMS, NEPAL",
     src: "/logo/scaff.png",
     url: "https://scaef.org.np/",
     scale: 0.9,
   },
   {
-    id: 6,
+    id: 7,
     name: "INTERIOR DESIGNERS ASSOCIATION OF NEPAL",
     src: "/logo/01.png",
     url: "https://ideanp.com/",

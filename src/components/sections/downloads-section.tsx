@@ -24,7 +24,7 @@ const downloads = [
     event: AnalyticsEvents.BROCHURE_DOWNLOAD,
   },
   {
-    title: "2025 Post-Show Report",
+    title: "2026 Post-Show Report",
     description: "Highlights, participation insights and visitor findings from the 4th edition held in 2025.",
     href: "/downloads/2025-post-show-report",
     event: AnalyticsEvents.REPORT_DOWNLOAD,

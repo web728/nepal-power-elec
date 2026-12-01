@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, useCallback, useEffect } from "react";
+import { useState, useCallback } from "react";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { useReducedMotion } from "@/lib/hooks/use-reduced-motion";
+import { useHydrated } from "@/lib/hooks/use-hydrated";
 
 export interface AccordionSector {
   id: string;
@@ -22,13 +23,10 @@ export function InteractiveImageAccordion({
   className,
 }: InteractiveImageAccordionProps) {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [mounted, setMounted] = useState(false);
+ const mounted = useHydrated();
   const prefersReducedMotion = useReducedMotion();
 
-  // Prevent SSR/Client media query mismatch freezing GSAP
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+
 
   const handleToggle = useCallback((index: number) => {
     setActiveIndex((prev) => (prev === index ? -1 : index));

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import type { Metadata } from "next";
+
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { PageHero } from "@/components/sections/page-hero";
@@ -10,15 +10,7 @@ import { Button } from "@/components/ui/button";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
 import { expoSupports } from "@/lib/content/home-content";
-import { 
-  CheckCircle2, 
-  Zap, 
-  Users, 
-  ArrowRight, 
-  Sparkles,
-  Building2,
-  Globe2
-} from "lucide-react";
+import { CheckCircle2, Zap, Users, ArrowRight, Sparkles } from "lucide-react";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);

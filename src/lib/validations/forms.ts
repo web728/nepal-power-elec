@@ -8,13 +8,6 @@ const consentRequired = z.boolean().refine((v) => v === true, {
 // 2. Global Phone Helper (Supports +, spaces, dashes, brackets for all international codes)
 const phoneRegex = /^[+0-9\s()\-]{6,25}$/;
 
-const requiredPhone = z
-  .string()
-  .min(1, "Enter your phone number.")
-  .refine((val) => phoneRegex.test(val.trim()), {
-    message: "Enter a valid phone number (e.g. +1 234 567 8900).",
-  });
-
 const optionalPhone = z
   .string()
   .transform((val) => val.trim())
@@ -28,7 +21,7 @@ const optionalPhone = z
 // Any TLD (.com, .org, .tech, .pro, .ai, .co.uk, etc.) support
 const flexibleUrl = z
   .string()
-  .transform((val) => val.trim().toLowerCase()) // Auto fix spaces and capital letters
+  .transform((val) => val.trim()) // Preserve case-sensitive URL paths and query values
   .transform((val) => {
     if (!val) return "";
     // Handle paths/urls without protocol
@@ -43,7 +36,9 @@ const flexibleUrl = z
       try {
         const parsed = new URL(val);
         // Ensure valid hostname with at least one dot (e.g. site.org, site.tech)
-        return parsed.hostname.includes(".") && parsed.hostname.split(".").pop()!.length >= 2;
+        return (parsed.protocol === "https:" || parsed.protocol === "http:") &&
+          !parsed.username && !parsed.password &&
+          parsed.hostname.includes(".") && parsed.hostname.split(".").pop()!.length >= 2;
       } catch {
         return false;
       }

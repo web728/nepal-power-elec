@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useHydrated } from "@/lib/hooks/use-hydrated";
 import { Button } from "@/components/ui/button";
 
 export type ConsentState = {
@@ -15,30 +16,45 @@ export function getConsent(): ConsentState | null {
   if (typeof window === "undefined") return null;
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? JSON.parse(raw) : null;
+    if (!raw) return null;
+    const value: unknown = JSON.parse(raw);
+    if (typeof value !== "object" || value === null ||
+        !("essential" in value) || value.essential !== true ||
+        !("analytics" in value) || typeof value.analytics !== "boolean" ||
+        !("marketing" in value) || typeof value.marketing !== "boolean") return null;
+    return { essential: true, analytics: value.analytics, marketing: value.marketing };
   } catch {
     return null;
   }
 }
 
 function saveConsent(consent: ConsentState) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(consent));
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(consent));
+  } catch {
+    // Consent still applies for this page when browser storage is unavailable.
+  }
   window.dispatchEvent(new CustomEvent("consent-updated", { detail: consent }));
 }
 
 export function ConsentBanner() {
-  const [mounted, setMounted] = useState(false);
-  const [visible, setVisible] = useState(false);
+  const mounted = useHydrated();
+  return mounted ? <ConsentBannerContent /> : null;
+}
+
+function ConsentBannerContent() {
+  const [visible, setVisible] = useState(() => !getConsent());
   const [managing, setManaging] = useState(false);
-  const [analytics, setAnalytics] = useState(false);
-  const [marketing, setMarketing] = useState(false);
+  const [analytics, setAnalytics] = useState(() => getConsent()?.analytics ?? false);
+  const [marketing, setMarketing] = useState(() => getConsent()?.marketing ?? false);
 
   useEffect(() => {
-    setMounted(true);
-    if (!getConsent()) {
-      setVisible(true);
-    }
     const openSettings = () => {
+      const consent = getConsent();
+      if (consent) {
+        setAnalytics(consent.analytics);
+        setMarketing(consent.marketing);
+      }
       setManaging(true);
       setVisible(true);
     };
@@ -47,13 +63,17 @@ export function ConsentBanner() {
   }, []);
 
   // Prevent layout shifts during hydration
-  if (!mounted || !visible) return null;
+  if (!visible) return null;
 
   const acceptAll = () => {
+    setAnalytics(true);
+    setMarketing(true);
     saveConsent({ essential: true, analytics: true, marketing: true });
     setVisible(false);
   };
   const rejectNonEssential = () => {
+    setAnalytics(false);
+    setMarketing(false);
     saveConsent({ essential: true, analytics: false, marketing: false });
     setVisible(false);
   };

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/sections/page-hero";
 import { Container } from "@/components/ui/container";
 import { Button } from "@/components/ui/button";
-import { SectionHeading } from "@/components/ui/section-heading";
+
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
 import { PostShowReportForm } from "@/components/forms/PostShowReportForm";
 import { FileText, ArrowRight, BarChart2, ShieldCheck, Sparkles } from "lucide-react";
@@ -89,7 +89,7 @@ export default function PostShowReportDownloadPage() {
             <div className="mt-10 rounded-2xl border border-slate-200/80 bg-slate-50/60 p-6">
               <h4 className="text-sm font-bold text-slate-900 flex items-center gap-2">
                 <ShieldCheck className="h-4 w-4 text-teal" />
-                <span>What's Included in this PDF:</span>
+                <span>What&apos;s Included in this PDF:</span>
               </h4>
               <ul className="mt-3 grid gap-2.5 text-xs sm:text-sm font-medium text-slate-600 sm:grid-cols-2">
                 <li className="flex items-center gap-2">

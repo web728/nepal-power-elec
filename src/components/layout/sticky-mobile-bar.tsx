@@ -1,15 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/lib/site-config";
+import { useHydrated } from "@/lib/hooks/use-hydrated";
 
 export function StickyMobileBar() {
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+ const mounted = useHydrated();
 
   // Server Side Render / Hydration complete hone se pehle render nahi karega
   if (!mounted) return null;

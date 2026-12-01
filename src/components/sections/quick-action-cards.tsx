@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { Building2, Ticket, FileDown } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/lib/site-config";
+import { useHydrated } from "@/lib/hooks/use-hydrated";
 
 const cards = [
   {
@@ -43,11 +43,7 @@ const cards = [
 ];
 
 export function QuickActionCards() {
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    setIsVisible(true);
-  }, []);
+  const isVisible = useHydrated();
 
   return (
     <section className="relative -mt-10 z-10 pb-8 sm:-mt-14 sm:pb-12">

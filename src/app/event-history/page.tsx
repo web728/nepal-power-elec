@@ -1,24 +1,15 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import type { Metadata } from "next";
+
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { PageHero } from "@/components/sections/page-hero";
 import { Container } from "@/components/ui/container";
-import { Card } from "@/components/ui/card";
+
 import { Button } from "@/components/ui/button";
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
-import { 
-  Calendar, 
-  MapPin, 
-  Users, 
-  Store, 
-  ArrowRight, 
-  History, 
-  Sparkles,
-  Download
-} from "lucide-react";
+import { Calendar, MapPin, Users, Store, ArrowRight, History, Download } from "lucide-react";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);

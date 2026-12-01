@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { useHydrated } from "@/lib/hooks/use-hydrated";
 import { createPortal } from "react-dom";
 import { X, ChevronDown } from "lucide-react";
 import { mainNav } from "@/lib/content/nav";
@@ -14,22 +15,23 @@ const REG_EXHIBITOR = siteConfig.registration.exhibitor;
 
 export function MobileMenu({ onClose }: { onClose: () => void }) {
   const [openSection, setOpenSection] = useState<string | null>(null);
-  const [mounted, setMounted] = useState(false);
+  const mounted = useHydrated();
   const panelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    setMounted(true);
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     document.addEventListener("keydown", onKey);
 
     // Prevent background scrolling on mobile
+    const previousRootOverflow = document.documentElement.style.overflow;
+    const previousBodyOverflow = document.body.style.overflow;
     document.documentElement.style.overflow = "hidden";
     document.body.style.overflow = "hidden";
 
     return () => {
       document.removeEventListener("keydown", onKey);
-      document.documentElement.style.overflow = "";
-      document.body.style.overflow = "";
+      document.documentElement.style.overflow = previousRootOverflow;
+      document.body.style.overflow = previousBodyOverflow;
     };
   }, [onClose]);
 

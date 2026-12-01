@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { Metadata } from "next";
+
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { HelpCircle, Search, MessageSquare, ArrowRight, ShieldCheck } from "lucide-react";
+import { HelpCircle, Search, MessageSquare, ArrowRight } from "lucide-react";
 import { PageHero } from "@/components/sections/page-hero";
 import { Container } from "@/components/ui/container";
 import { Accordion } from "@/components/ui/accordion";
@@ -126,7 +126,7 @@ export default function ExhibitorFaqPage() {
             ) : (
               <div className="rounded-xl border border-dashed border-slate-200 bg-slate-50 p-8 text-center">
                 <p className="text-sm font-semibold text-slate-600">
-                  No questions found matching "{searchTerm}"
+                  No questions found matching &quot;{searchTerm}&quot;
                 </p>
                 <button
                   onClick={() => setSearchTerm("")}

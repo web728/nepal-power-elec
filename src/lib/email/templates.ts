@@ -17,9 +17,10 @@ export function sanitizeHeaderValue(value: string): string {
 
 // Organizer-facing notification: carries the actual submitted details so
 // a recipient can act on the enquiry without needing database access.
-// Reference number parameter is completely removed.
+// Preserve reference tracking when a caller supplies a reference number.
 export function organizerNotificationEmail({
   enquiryTypeLabel,
+  referenceNumber,
   submittedAt,
   fields,
 }: {
@@ -53,7 +54,7 @@ export function organizerNotificationEmail({
   const entityName = companyField ? String(companyField.value) : (nameField ? String(nameField.value) : "New Lead");
 
   // Clean subject line optimized for notification preview:
-  const subject = `[${siteConfig.shortName}] ${enquiryTypeLabel} — ${entityName}`;
+  const subject = sanitizeHeaderValue(`[${siteConfig.shortName}] ${enquiryTypeLabel} — ${entityName}${referenceNumber ? ` — ${referenceNumber}` : ""}`);
 
   const html = `<!doctype html>
 <html>
@@ -76,6 +77,7 @@ export function organizerNotificationEmail({
               <td style="padding:24px;">
                 <p style="margin:0 0 16px;font-size:12px;color:#718096;">
                   Received At: <strong>${escapeHtml(submittedAtDisplay)} (IST)</strong>
+                  ${referenceNumber ? `<br/>Reference: ${escapeHtml(referenceNumber)}` : ""}
                 </p>
                 <table role="presentation" width="100%" style="border-collapse:collapse;border:1px solid #edf2f7;border-radius:6px;overflow:hidden;">
                   ${rows}

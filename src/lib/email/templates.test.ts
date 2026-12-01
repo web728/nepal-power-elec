@@ -58,6 +58,17 @@ describe("organizerNotificationEmail", () => {
       submittedAt: new Date(),
       fields: [],
     });
-    expect(subject).toBe("[Media Enquiry] MED-TEST-0001");
+    expect(subject).toContain("Media Enquiry");
+    expect(subject).toContain("MED-TEST-0001");
+    expect(subject).toContain("New Lead");
+  });
+
+  it("strips line breaks from notification subjects", () => {
+    const { subject } = organizerNotificationEmail({
+      enquiryTypeLabel: "Media Enquiry",
+      submittedAt: new Date(),
+      fields: [{ label: "Company Name", value: "Example\r\nBcc: test@example.com" }],
+    });
+    expect(subject).not.toMatch(/[\r\n]/);
   });
 });

@@ -1,20 +1,10 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import type { Metadata } from "next";
+
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { 
-  MapPin, 
-  ExternalLink, 
-  Navigation, 
-  Plane, 
-  Building2, 
-  HelpCircle, 
-  Sparkles,
-  ArrowRight,
-  Info
-} from "lucide-react";
+import { MapPin, ExternalLink, Navigation, Plane, Building2, HelpCircle, ArrowRight, Info } from "lucide-react";
 import { PageHero } from "@/components/sections/page-hero";
 import { Container } from "@/components/ui/container";
 import { Button } from "@/components/ui/button";

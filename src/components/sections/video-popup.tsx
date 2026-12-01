@@ -1,20 +1,32 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
+import { useHydrated } from "@/lib/hooks/use-hydrated";
 
 export function VideoPopup() {
-  const [isOpen, setIsOpen] = useState(false);
+  const mounted = useHydrated();
+  return mounted ? <VideoPopupContent /> : null;
+}
+
+function VideoPopupContent() {
+  const [isOpen, setIsOpen] = useState(true);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const openingTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [isAnimating, setIsAnimating] = useState(false);
 
   useEffect(() => {
-    setIsOpen(true);
-    const timer = setTimeout(() => setIsAnimating(true), 50);
-    return () => clearTimeout(timer);
+    openingTimer.current = setTimeout(() => setIsAnimating(true), 50);
+    return () => {
+      if (openingTimer.current !== null) clearTimeout(openingTimer.current);
+      if (closeTimer.current !== null) clearTimeout(closeTimer.current);
+    };
   }, []);
 
   const handleClose = () => {
+    if (closeTimer.current !== null) return;
+    if (openingTimer.current !== null) clearTimeout(openingTimer.current);
     setIsAnimating(false);
-    setTimeout(() => setIsOpen(false), 300);
+    closeTimer.current = setTimeout(() => setIsOpen(false), 300);
   };
 
   if (!isOpen) return null;
@@ -42,6 +54,7 @@ export function VideoPopup() {
         </button>
 
         {/* Pure Image */}
+        {/* eslint-disable-next-line @next/next/no-img-element -- Preserve intrinsic banner sizing without hardcoded dimensions. */}
         <img
           src="/downloads/popup.jpeg"
           alt="Event Popup Banner"

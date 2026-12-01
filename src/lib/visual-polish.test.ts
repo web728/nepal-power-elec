@@ -113,9 +113,12 @@ describe("Package dependencies", () => {
     expect(pkg.devDependencies?.motion).toBeUndefined();
   });
 
-  it("does not include GSAP", () => {
-    expect(pkg.dependencies.gsap).toBeUndefined();
-    expect(pkg.devDependencies?.gsap).toBeUndefined();
+  it("includes GSAP for the hero carousel and cleans up its animation context", () => {
+    expect(pkg.dependencies.gsap).toBeDefined();
+    const hero = readFile("components/sections/hero.tsx");
+    expect(hero).toContain('from "gsap"');
+    expect(hero).toContain("gsap.context(");
+    expect(hero).toContain("ctx.revert()");
   });
 
   it("does not include Three.js", () => {

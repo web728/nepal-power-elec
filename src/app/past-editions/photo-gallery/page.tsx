@@ -4,9 +4,9 @@ import { useState, useCallback } from "react";
 import Image from "next/image";
 import { PageHero } from "@/components/sections/page-hero";
 import { Container } from "@/components/ui/container";
-import { Badge } from "@/components/ui/badge";
+
 import { Button } from "@/components/ui/button";
-import { SectionHeading } from "@/components/ui/section-heading";
+
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
 import { 
   Maximize2, 

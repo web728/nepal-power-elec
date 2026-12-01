@@ -80,7 +80,7 @@ export function FinalCta() {
           {/* Subtle Tag */}
           <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-yellow/30 bg-yellow/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-yellow backdrop-blur-sm">
             <Sparkles className="h-3.5 w-3.5" />
-            <span>Join Nepal's Premier Expo</span>
+            <span>Join Nepal&apos;s Premier Expo</span>
           </div>
 
           <h2 className="text-[28px] font-bold leading-[1.15] text-white sm:text-[40px]">

@@ -6,7 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Building, ClipboardList, ShieldCheck, PhoneCall } from "lucide-react";
 import { PageHero } from "@/components/sections/page-hero";
 import { Container } from "@/components/ui/container";
-import { OrganizersSection } from "@/components/sections/organizers-section";
+
 import { ExhibitorEnquiryForm } from "@/components/forms/exhibitor-enquiry-form";
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
 

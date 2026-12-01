@@ -1,19 +1,10 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import type { Metadata } from "next";
+
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { 
-  CheckCircle2, 
-  Target, 
-  Users2, 
-  ArrowRight, 
-  Download, 
-  Building, 
-  TrendingUp,
-  Sparkles 
-} from "lucide-react";
+import { CheckCircle2, ArrowRight, Download, Building, TrendingUp } from "lucide-react";
 import { PageHero } from "@/components/sections/page-hero";
 import { Container } from "@/components/ui/container";
 import { Button } from "@/components/ui/button";
@@ -174,7 +165,7 @@ export default function WhyExhibitPage() {
         <div className="mt-14 sm:mt-18 rounded-2xl border border-border bg-slate-50 p-6 text-center sm:p-10">
           <h4 className="text-xl font-extrabold text-ink sm:text-2xl">Secure Your Exhibition Space Today</h4>
           <p className="mt-2 text-sm text-muted sm:text-base">
-            Connect with thousands of decision-makers and expand your footprint in Nepal's energy market.
+            Connect with thousands of decision-makers and expand your footprint in Nepal&apos;s energy market.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3 sm:gap-4">

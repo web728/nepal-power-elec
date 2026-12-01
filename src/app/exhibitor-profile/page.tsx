@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { Metadata } from "next";
+
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Check, Layers, Sparkles, ArrowRight, Building2, Search } from "lucide-react";
+import { Check, Layers, ArrowRight, Building2, Search } from "lucide-react";
 import { PageHero } from "@/components/sections/page-hero";
 import { Container } from "@/components/ui/container";
 import { Card } from "@/components/ui/card";
@@ -187,7 +187,7 @@ export default function ExhibitorProfilePage() {
           ) : (
             <div className="col-span-full rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center">
               <p className="text-base font-semibold text-slate-600">
-                No sectors matched "{searchTerm}"
+                No sectors matched &quot;{searchTerm}&quot;
               </p>
               <button
                 onClick={() => {

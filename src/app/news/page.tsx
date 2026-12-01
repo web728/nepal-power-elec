@@ -11,7 +11,6 @@ import {
   CheckCircle2,
   Calendar,
   ArrowUpRight,
-  Image,
 } from "lucide-react";
 import { motion, type Variants } from "framer-motion";
 import { PageHero } from "@/components/sections/page-hero";
@@ -214,9 +213,10 @@ export default function NewsPage() {
                       EXPO 2026
                     </div>
 
+                    {/* eslint-disable-next-line @next/next/no-img-element -- Press assets may have varying intrinsic dimensions and remote sources. */}
                     <img
                       src={img.previewUrl || "/placeholder.jpg"}
-                      // alt={img.title || "Press Clipping"}
+                      alt="Press clipping"
                       className="w-full h-auto max-h-[380px] object-contain rounded-lg shadow-sm transition-transform duration-500 group-hover:scale-[1.02]"
                     />
                   </div>

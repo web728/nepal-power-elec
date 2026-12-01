@@ -128,7 +128,7 @@ const jsonLdItems = generalFaqs.map((faq) => {
           ) : (
             <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center">
               <p className="text-base font-semibold text-slate-600">
-                No matching questions found for "{searchQuery}"
+                No matching questions found for &quot;{searchQuery}&quot;
               </p>
               <button
                 onClick={() => setSearchQuery("")}
@@ -147,7 +147,7 @@ const jsonLdItems = generalFaqs.map((faq) => {
           </div>
           <h4 className="mt-4 text-xl font-extrabold text-ink sm:text-2xl">Still Have Questions?</h4>
           <p className="mt-2 text-sm text-muted sm:text-base">
-            Can't find the answer you're looking for? Feel free to reach out directly to our support team.
+            Can&apos;t find the answer you&apos;re looking for? Feel free to reach out directly to our support team.
           </p>
 
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3 sm:gap-4">

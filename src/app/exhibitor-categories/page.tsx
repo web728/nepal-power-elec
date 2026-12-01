@@ -1,22 +1,10 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import type { Metadata } from "next";
+
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { 
-  Zap, 
-  Cable, 
-  Cpu, 
-  Lightbulb, 
-  Home, 
-  Settings2, 
-  ArrowRight, 
-  Sparkles,
-  Layers,
-  CheckCircle2,
-  type LucideIcon 
-} from "lucide-react";
+import { Zap, Cable, Cpu, Lightbulb, Home, Settings2, ArrowRight, Layers, CheckCircle2, type LucideIcon } from "lucide-react";
 import { PageHero } from "@/components/sections/page-hero";
 import { Container } from "@/components/ui/container";
 import { Card } from "@/components/ui/card";
@@ -164,7 +152,7 @@ export default function ExhibitorCategoriesPage() {
 
         {/* Call To Action Block */}
         <div className="mt-14 sm:mt-18 rounded-2xl border border-border bg-slate-50 p-6 text-center sm:p-10">
-          <h4 className="text-xl font-extrabold text-ink sm:text-2xl">Participate in Nepal's Energy Showcase</h4>
+          <h4 className="text-xl font-extrabold text-ink sm:text-2xl">Participate in Nepal&apos;s Energy Showcase</h4>
           <p className="mt-2 text-sm text-muted sm:text-base">
             Book your exhibit space or register as a trade visitor for the 2026 expo today.
           </p>

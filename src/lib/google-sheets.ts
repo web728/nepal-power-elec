@@ -33,22 +33,24 @@ export async function appendToGoogleSheet(data: SheetSubmissionData) {
       return;
     }
 
-    let privateKey = "";
-
-    try {
-      const decodedString = Buffer.from(base64Key, "base64").toString("utf8");
-
-      if (decodedString.trim().startsWith("{")) {
-        const credentialsJson = JSON.parse(decodedString);
-        privateKey = credentialsJson.private_key;
-      } else {
-        privateKey = decodedString;
+    // Support raw PEM, raw JSON and base64-encoded credentials.
+    const raw = base64Key.trim();
+    const decoded = raw.startsWith("-----BEGIN") || raw.startsWith("{")
+      ? raw
+      : Buffer.from(raw, "base64").toString("utf8").trim();
+    let privateKey = decoded;
+    if (decoded.startsWith("{")) {
+      const credentials: unknown = JSON.parse(decoded);
+      if (typeof credentials !== "object" || credentials === null ||
+          !("private_key" in credentials) || typeof credentials.private_key !== "string") {
+        throw new Error("Invalid Google service account credentials");
       }
-    } catch {
-      privateKey = base64Key;
+      privateKey = credentials.private_key;
     }
-
     privateKey = privateKey.replace(/\\n/g, "\n");
+    if (!privateKey.startsWith("-----BEGIN")) {
+      throw new Error("Invalid Google private key format");
+    }
 
     const auth = new google.auth.JWT({
       email: clientEmail,
@@ -95,7 +97,7 @@ export async function appendToGoogleSheet(data: SheetSubmissionData) {
     const response = await sheets.spreadsheets.values.append({
       spreadsheetId,
       range: `${sheetName}!A:U`,
-      valueInputOption: "USER_ENTERED",
+      valueInputOption: "RAW",
       insertDataOption: "INSERT_ROWS",
       requestBody: {
         values: [rowValues],
@@ -178,17 +180,8 @@ export async function appendToGoogleSheet(data: SheetSubmissionData) {
     });
 
     console.log(`Formatting reset for new lead row ${newRowNumber}.`);
-  } catch (error: any) {
-    console.error(
-      "CRITICAL Google Sheet Error Details:",
-      error.message || error
-    );
-
-    if (error.errors) {
-      console.error(
-        "Google API Error Response:",
-        JSON.stringify(error.errors, null, 2)
-      );
-    }
+  } catch {
+    // Avoid leaking credential strings or submitted personal data in logs.
+    console.error("Google Sheets operation failed.");
   }
 }

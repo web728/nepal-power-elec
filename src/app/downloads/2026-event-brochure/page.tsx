@@ -2,19 +2,11 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/sections/page-hero";
 import { Container } from "@/components/ui/container";
 import { Button } from "@/components/ui/button";
-import { SectionHeading } from "@/components/ui/section-heading";
+
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
 import { siteConfig } from "@/lib/site-config";
 import { BrochureDownloadForm } from "@/components/forms/BrochureDownloadForm";
-import { 
-  FileText, 
-  Zap, 
-  CheckCircle2, 
-  ArrowRight, 
-  Info, 
-  Sparkles,
-  Layers
-} from "lucide-react";
+import { FileText, Zap, ArrowRight, Layers } from "lucide-react";
 
 const breadcrumbs = [
   { label: "Downloads", href: "/downloads" }, 
@@ -65,7 +57,7 @@ export default function BrochureDownloadPage() {
             </div>
 
             <h2 className="mt-4 text-2xl font-black text-slate-900 sm:text-3xl">
-              Comprehensive Guide to Nepal's Premier Energy Event
+              Comprehensive Guide to Nepal&apos;s Premier Energy Event
             </h2>
 
             <p className="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">

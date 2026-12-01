@@ -167,6 +167,7 @@ describe("quickEnquirySchema", () => {
     fullName: "Lead Name",
     email: "lead@example.com",
     phone: "",
+    country: "Nepal",
     interest: "Exhibiting",
     message: "Interested in booking a stand.",
     privacyConsent: true,
@@ -174,6 +175,12 @@ describe("quickEnquirySchema", () => {
 
   it("accepts a fully valid submission", () => {
     expect(quickEnquirySchema.safeParse(valid).success).toBe(true);
+  });
+
+  it("rejects missing country", () => {
+    const { country, ...rest } = valid;
+    void country;
+    expect(quickEnquirySchema.safeParse(rest).success).toBe(false);
   });
 
   it("rejects an empty interest", () => {

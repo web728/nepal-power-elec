@@ -3,16 +3,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { 
-  CheckCircle2, 
-  Users, 
-  Zap, 
-  Lightbulb, 
-  Compass, 
-  ArrowRight, 
-  CalendarCheck, 
-  Target 
-} from "lucide-react";
+import { CheckCircle2, Zap, ArrowRight, Target } from "lucide-react";
 import { PageHero } from "@/components/sections/page-hero";
 import { Container } from "@/components/ui/container";
 import { Button } from "@/components/ui/button";

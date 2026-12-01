@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { Container } from "@/components/ui/container";
 import { TrackedLink } from "@/components/ui/tracked-link";
 import { AnalyticsEvents } from "@/lib/analytics";
 import { siteConfig } from "@/lib/site-config";
+import { useHydrated } from "@/lib/hooks/use-hydrated";
 
 const REG_VISITOR = siteConfig.registration.visitor;
 const REG_EXHIBITOR = siteConfig.registration.exhibitor;
@@ -201,11 +202,7 @@ function MobileImageCarousel() {
 }
 
 export function Hero() {
-  const [isMounted, setIsMounted] = useState(false);
-
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
+ const isMounted = useHydrated();
 
   // Structural opacity fallback prevents blank screen during slow hydration
   const animationClass = isMounted

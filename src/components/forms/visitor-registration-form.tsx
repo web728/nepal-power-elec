@@ -3,7 +3,7 @@
 import { useState, useRef, type FormEvent } from "react";
 import Link from "next/link";
 import ReCAPTCHA from "react-google-recaptcha";
-import { User, Building, Compass, CheckCircle2, AlertCircle, ShieldCheck, Loader2 } from "lucide-react";
+import { User, Building, Compass, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
 import { visitorRegistrationSchema, type VisitorRegistrationInput } from "@/lib/validations/forms";
 import { industryOptions, companyTypeOptions, productCategoryOptions } from "@/lib/content/form-options";
 import { TextField, TextAreaField, SelectField, CheckboxField } from "@/components/ui/form-fields";

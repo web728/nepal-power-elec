@@ -172,7 +172,7 @@ export function Footer() {
   </h3>
 
   <div className="flex flex-col gap-3.5">
-    {siteConfig.organizers.map((org: any) => {
+    {siteConfig.organizers.map((org) => {
       // Config se logo ke liye custom scale aur offsets nikalein (default 1 hai)
       const logoConfig = footerOrganizerScales[org.key] || { scale: 1.4, offsetX: 0, offsetY: 0 };
 

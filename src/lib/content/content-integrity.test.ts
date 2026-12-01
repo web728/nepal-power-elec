@@ -64,9 +64,9 @@ describe("sectors taxonomy", () => {
 });
 
 describe("2025 post-show statistics integrity", () => {
-  it("has exactly 3 event-scale figures", () => {
-    expect(eventScale).toHaveLength(3);
-  });
+ it("has exactly 4 event-scale figures", () => {
+  expect(eventScale).toHaveLength(4);
+});
 
   it("visitorRoles percentages sum to 100", () => {
     expect(sumValues(visitorRoles)).toBe(100);
@@ -91,11 +91,19 @@ describe("main navigation", () => {
     expect(allLabels).not.toContain("Exhibitors");
   });
 
-  it("every top-level item has a non-empty href", () => {
+  it("every navigation item has an internal or explicitly configured HTTPS registration URL", () => {
+    const approved = new Set<string>([siteConfig.registration.visitor, siteConfig.registration.exhibitor]);
+    const isAllowed = (href: string) => {
+      if (href.startsWith("/") && !href.startsWith("//") && !/[\\\s]/.test(href)) return true;
+      try {
+        const url = new URL(href);
+        return url.protocol === "https:" && !url.username && !url.password && approved.has(href);
+      } catch { return false; }
+    };
     for (const item of mainNav) {
-      expect(item.href.startsWith("/")).toBe(true);
+      expect(isAllowed(item.href)).toBe(true);
       for (const child of item.children ?? []) {
-        expect(child.href.startsWith("/")).toBe(true);
+        expect(isAllowed(child.href)).toBe(true);
       }
     }
   });

@@ -5,7 +5,7 @@ import { OrganizersSection } from "@/components/sections/organizers-section";
 import { ContactForm } from "@/components/forms/contact-form";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
-import { Mail, Phone, MapPin, Clock, HelpCircle, Sparkles, Calendar } from "lucide-react";
+import { MapPin, Clock, Sparkles, Calendar } from "lucide-react";
 
 const breadcrumbs = [{ label: "Contact" }];
 
@@ -53,7 +53,7 @@ export default function ContactPage() {
             <div>
               <div className="inline-flex items-center gap-2 rounded-full bg-teal/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-teal">
                 <Sparkles className="h-3.5 w-3.5" />
-                <span>We're Here to Help</span>
+                <span>We&apos;re Here to Help</span>
               </div>
 
               <SectionHeading title="Connect with the Organizing Team" className="mt-4" />

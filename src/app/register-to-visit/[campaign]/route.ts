@@ -1,4 +1,5 @@
 import {
+  after,
   NextRequest,
   NextResponse,
 } from "next/server";
@@ -12,9 +13,11 @@ import {
 
 import {
   recordCampaignClick,
+  syncCampaignClickToSheet,
 } from "@/lib/campaign-tracking";
 
 export const runtime = "nodejs";
+
 export const dynamic = "force-dynamic";
 
 type RouteContext = {
@@ -82,6 +85,7 @@ export async function GET(
   );
 
   try {
+    // Generate click record and Hostinger log.
     const click = await recordCampaignClick({
       code,
       batch,
@@ -92,17 +96,37 @@ export async function GET(
       "click_id",
       click.clickId
     );
-  } catch (error) {
-    // Tracking failure should not stop registration.
-    console.error("Campaign tracking failed", error);
+
+    // Sync Google Sheet after redirect response.
+    after(async () => {
+      try {
+        await syncCampaignClickToSheet(click);
+      } catch {
+        console.error(
+          "[CAMPAIGN_SHEET_SYNC_ERROR]",
+          click.clickId
+        );
+      }
+    });
+
+  } catch {
+    // Tracking failure must not stop registration.
+    console.error(
+      "[CAMPAIGN_TRACKING_FAILED]",
+      code
+    );
   }
 
   return NextResponse.redirect(destination, {
     status: 302,
+
     headers: {
       "Cache-Control":
-        "no-store, no-cache, must-revalidate",
+        "no-store, no-cache, must-revalidate, max-age=0",
+
       "Referrer-Policy": "no-referrer",
+
+      "X-Robots-Tag": "noindex, nofollow",
     },
   });
 }

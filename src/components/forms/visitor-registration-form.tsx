@@ -39,6 +39,8 @@ export function VisitorRegistrationForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState(false);
   const [referenceNumber, setReferenceNumber] = useState<string | null>(null);
+  const [submitted, setSubmitted] = useState(false);
+  const startedRef = useRef(false);
 
   const recaptchaRef = useRef<ReCAPTCHA>(null);
   const { showToast } = useToast();
@@ -67,6 +69,7 @@ export function VisitorRegistrationForm() {
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
+    if (isSubmitting || submitted) return;
     setSubmitError(false);
 
     const formattedValues = {
@@ -129,7 +132,9 @@ export function VisitorRegistrationForm() {
       }
 
       const data = await res.json();
-      setReferenceNumber(data.referenceNumber);
+      if (data.success !== true) throw new Error("Invalid submission response");
+      setReferenceNumber(typeof data.referenceNumber === "string" ? data.referenceNumber : null);
+      setSubmitted(true);
       showToast("Registration submitted successfully.", "success");
       trackEvent(AnalyticsEvents.VISITOR_REGISTER_SUBMIT, {});
     } catch {
@@ -142,7 +147,7 @@ export function VisitorRegistrationForm() {
     }
   }
 
-  if (referenceNumber) {
+  if (submitted) {
     return (
       <div className="mx-auto max-w-2xl rounded-2xl border border-teal/30 bg-gradient-to-b from-teal/5 to-white p-8 text-center shadow-lg">
         <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-teal/10 text-teal shadow-xs">
@@ -156,19 +161,23 @@ export function VisitorRegistrationForm() {
         </h3>
         <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
           Thank you for registering your interest in attending the 5th Nepal Electric, Power and Lights Expo 2026.
-          Please save your reference code below for fast-track badge collection.
+          {referenceNumber && "Please save your reference code below for fast-track badge collection."}
         </p>
 
-        <div className="mt-6 inline-flex flex-col items-center justify-center rounded-xl border border-teal/20 bg-white px-6 py-3 shadow-xs">
+        {referenceNumber && <div className="mt-6 inline-flex flex-col items-center justify-center rounded-xl border border-teal/20 bg-white px-6 py-3 shadow-xs">
           <span className="text-xs uppercase tracking-wider text-slate-400 font-bold">Reference Code</span>
           <span className="font-mono text-xl font-black text-teal sm:text-2xl">{referenceNumber}</span>
-        </div>
+        </div>}
       </div>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="relative flex flex-col gap-8">
+    <form onChange={() => {
+      if (startedRef.current || typeof window.gtag !== "function") return;
+      startedRef.current = true;
+      trackEvent(AnalyticsEvents.VISITOR_REGISTER_START);
+    }} onSubmit={handleSubmit} noValidate className="relative flex flex-col gap-8">
       <HoneypotField />
 
       {submitError && (

@@ -71,13 +71,13 @@ const supportedByLogos: PartnerLogo[] = [
     url: "https://ncc.org.np/",
     scale: 1.1,
   },
-  {
-    id: 3,
-    name: "NEPAL ENGINEER’S ASSOCIATION",
-    src: "/logo/nepal-logo.png",
-    url: "https://www.neanepal.org.np/",
-    scale: 1,
-  },
+  // {
+  //   id: 3,
+  //   name: "NEPAL ENGINEER’S ASSOCIATION",
+  //   src: "/logo/nepal-logo.png",
+  //   url: "https://www.neanepal.org.np/",
+  //   scale: 1,
+  // },
   {
     id: 4,
     name: "INDEPENDENT POWER PRODUCERS’ ASSOCIATION, NEPAL",

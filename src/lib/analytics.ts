@@ -1,7 +1,8 @@
-// trackEvent() sends to gtag/dataLayer only if analytics has been loaded
-// (which only happens after cookie consent — see analytics-scripts.tsx and
-// consent-banner.tsx). Never pass personal data (names, emails, message
-// content) as event params.
+import {
+  CAMPAIGNS,
+  isCampaignCode,
+  getCampaignBatch,
+} from "@/lib/campaigns";
 
 export const AnalyticsEvents = {
   BOOK_STAND_START: "book_stand_start",
@@ -16,7 +17,19 @@ export const AnalyticsEvents = {
   EMAIL_CLICK: "email_click",
   OUTBOUND_EXHIBITOR_CLICK: "outbound_exhibitor_click",
   SEARCH_NO_RESULTS: "search_no_results",
+
+  // New campaign events
+  CAMPAIGN_CLICK: "campaign_click",
+  REGISTRATION_REDIRECT: "registration_redirect",
+  REGISTRATION_VIEW: "registration_view",
+  REGISTRATION_SUCCESS: "registration_success",
+  REGISTRATION_ERROR: "registration_error",
 } as const;
+
+type AnalyticsParams = Record<
+  string,
+  string | number | boolean
+>;
 
 declare global {
   interface Window {
@@ -25,9 +38,47 @@ declare global {
   }
 }
 
-export function trackEvent(name: string, params: Record<string, string | number | boolean> = {}) {
+export function getCampaignAttribution(): AnalyticsParams {
+  if (typeof window === "undefined") return {};
+
+  const params = new URLSearchParams(
+    window.location.search
+  );
+
+  const code = params.get("campaign_code");
+
+  if (!code || !isCampaignCode(code)) {
+    return {};
+  }
+
+  const campaign = CAMPAIGNS[code];
+
+  return {
+    campaign_code: code,
+    campaign_name: campaign.name,
+    campaign_source: campaign.source,
+    campaign_medium: campaign.medium,
+    campaign_batch: getCampaignBatch(
+      params.get("batch")
+    ),
+  };
+}
+
+export function trackEvent(
+  name: string,
+  params: AnalyticsParams = {}
+) {
   if (typeof window === "undefined") return;
-  window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push({ event: name, ...params });
-  window.gtag?.("event", name, params);
+
+  // Do not queue events before analytics consent.
+  if (typeof window.gtag !== "function") return;
+
+  try {
+    window.gtag("event", name, {
+      ...getCampaignAttribution(),
+      ...params,
+    });
+  } catch {
+    // Analytics failure must never break the form.
+  }
 }

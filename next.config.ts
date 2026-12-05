@@ -2,11 +2,69 @@ import type { NextConfig } from "next";
 
 const isDev = process.env.NODE_ENV !== "production";
 
-// Development me unsafe-eval aur dynamic hot-reloading allow hai
-const scriptSrc = isDev
-  ? "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://www.google.com https://www.gstatic.com https://connect.facebook.net"
-  : "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://www.google.com https://www.gstatic.com https://connect.facebook.net";
+// Script security policy
+const scriptSrc = [
+  "script-src",
+  "'self'",
+  "'unsafe-inline'",
+  ...(isDev ? ["'unsafe-eval'"] : []),
+  "https://www.googletagmanager.com",
+  "https://*.googletagmanager.com",
+  "https://*.google-analytics.com",
+  "https://www.google.com",
+  "https://www.gstatic.com",
+  "https://connect.facebook.net",
+].join(" ");
 
+// Content Security Policy
+const contentSecurityPolicy = [
+  "default-src 'self'",
+
+  scriptSrc,
+
+  // Styles and Google Fonts
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://www.gstatic.com",
+
+  // Images and analytics tracking pixels
+  "img-src 'self' data: blob: https:",
+
+  // Fonts
+  "font-src 'self' data: https://fonts.gstatic.com",
+
+  // Google Analytics, Google Tag Manager, Supabase
+  [
+    "connect-src",
+    "'self'",
+    "https://*.google-analytics.com",
+    "https://*.analytics.google.com",
+    "https://*.googletagmanager.com",
+    "https://*.supabase.co",
+    "wss://*.supabase.co",
+    "https://www.google.com",
+    "https://*.g.doubleclick.net",
+    ...(isDev ? ["ws://localhost:*", "ws://127.0.0.1:*"] : []),
+  ].join(" "),
+
+  // Google Maps, reCAPTCHA and Facebook embeds
+  [
+    "frame-src",
+    "'self'",
+    "https://www.google.com",
+    "https://maps.google.com",
+    "https://*.google.com",
+    "https://recaptcha.google.com",
+    "https://www.facebook.com",
+    "https://web.facebook.com",
+    "https://*.facebook.com",
+  ].join(" "),
+
+  "object-src 'none'",
+  "frame-ancestors 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+].join("; ");
+
+// Security headers
 const securityHeaders = [
   {
     key: "X-Content-Type-Options",
@@ -30,30 +88,26 @@ const securityHeaders = [
   },
   {
     key: "Content-Security-Policy",
-    value: [
-      "default-src 'self'",
-      scriptSrc,
-      // Fixed: Google Fonts & Dynamic Tailwind Chunks
-      "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://www.gstatic.com",
-      // Fixed: Added blob: and relative uploads path for images
-      "img-src 'self' data: blob: https: https://www.google-analytics.com https://www.google.com https://www.gstatic.com https://*.facebook.com https://*.fbcdn.net",
-      // Fixed: Added fonts.gstatic.com for Google Fonts
-      "font-src 'self' data: https://fonts.gstatic.com",
-      "connect-src 'self' https://www.google-analytics.com https://*.supabase.co https://www.google.com https://stats.g.doubleclick.net",
-      "frame-src 'self' https://www.google.com https://maps.google.com https://*.google.com https://recaptcha.google.com https://www.facebook.com https://web.facebook.com https://*.facebook.com",
-      "frame-ancestors 'none'",
-      "base-uri 'self'",
-      "form-action 'self'",
-    ].join("; "),
+    value: contentSecurityPolicy,
   },
 ];
 
 const nextConfig: NextConfig = {
-  // Production optimization options
   reactStrictMode: true,
+
+  poweredByHeader: false,
+
+  // Image optimization
   images: {
-    // Large layout shifts ko rokne ke liye responsive sizes
-    deviceSizes: [640, 750, 828, 1080, 1200, 1920],
+    deviceSizes: [
+      640,
+      750,
+      828,
+      1080,
+      1200,
+      1920,
+    ],
+
     remotePatterns: [
       {
         protocol: "https",
@@ -61,24 +115,53 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+
+  // Global security and cache headers
   async headers() {
     return [
       {
         source: "/:path*",
         headers: securityHeaders,
       },
+
+      // PDF caching
       {
         source: "/downloads/:path*.pdf",
-        headers: [{ key: "Cache-Control", value: "public, max-age=3600, must-revalidate" }],
+        headers: [
+          {
+            key: "Cache-Control",
+            value:
+              "public, max-age=3600, must-revalidate",
+          },
+        ],
+      },
+
+      // Campaign routes must never be cached
+      {
+        source: "/register-to-visit/:campaign",
+        headers: [
+          {
+            key: "Cache-Control",
+            value:
+              "no-store, no-cache, must-revalidate, max-age=0",
+          },
+          {
+            key: "X-Robots-Tag",
+            value: "noindex, nofollow",
+          },
+        ],
       },
     ];
   },
+
+  // Default visitor registration redirect
   async redirects() {
     return [
       {
-        source: '/register-to-visit',
-        destination: 'https://exporegistration.in/nepalpowerelec-visitor.aspx',
-        permanent: false, // 307 temporary redirect
+        source: "/register-to-visit",
+        destination:
+          "https://exporegistration.in/nepalpowerelec-visitor.aspx",
+        permanent: false,
       },
     ];
   },

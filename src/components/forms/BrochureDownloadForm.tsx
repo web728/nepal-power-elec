@@ -132,7 +132,7 @@ export function BrochureDownloadForm() {
         </p>
         <div className="mt-6 flex justify-center">
           <Button href={downloadUrl} target="_blank" rel="noopener noreferrer" variant="primary" size="lg">
-            Download 2026 Event Brochure (PDF)
+            Download Event Brochure (PDF)
           </Button>
         </div>
       </div>
@@ -145,7 +145,7 @@ export function BrochureDownloadForm() {
         Fill Details to Download Brochure
       </h3>
       <p className="mb-6 text-sm text-slate-600">
-        Please complete the brief form below to access the official 2026 Event Brochure.
+        Please complete the brief form below to access the official Event Brochure.
       </p>
 
       <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">

@@ -132,7 +132,7 @@ export function PostShowReportForm() {
         </p>
         <div className="mt-6 flex justify-center">
           <Button href={downloadUrl} target="_blank" rel="noopener noreferrer" variant="primary" size="lg">
-            Download 2025 Post-Show Report (PDF)
+            Download Post-Show Report (PDF)
           </Button>
         </div>
       </div>
@@ -145,7 +145,7 @@ export function PostShowReportForm() {
         Fill Details to Download Report
       </h3>
       <p className="mb-6 text-sm text-slate-600">
-        Please complete the brief form below to get instant access to the official 2025 post-show report.
+        Please complete the brief form below to get instant access to the official post-show report.
       </p>
 
       <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">

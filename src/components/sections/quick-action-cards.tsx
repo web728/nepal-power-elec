@@ -32,7 +32,7 @@ const cards = [
   {
     icon: FileDown,
     heading: "Get the Documents",
-    line: "Download the 2026 event brochure and the 2025 post-show report for full event details and past results.",
+    line: "Download the event brochure and the post-show report for full event details and past results.",
     ctaLabel: "View Downloads",
     href: "#downloads",
     external: false,

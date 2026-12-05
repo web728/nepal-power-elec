@@ -45,7 +45,7 @@ export default function MediaCoveragePage() {
 
       <Container as="section" className="py-12 sm:py-16">
         <p className="max-w-3xl text-base leading-relaxed text-slate-700 sm:text-lg">
-          The 2025 post-show report includes English- and Nepali-language newspaper clippings and
+          The post-show report includes English- and Nepali-language newspaper clippings and
           event photographs documenting media attention around the fourth edition.
         </p>
 

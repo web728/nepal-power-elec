@@ -25,7 +25,7 @@ export const generalFaqs: Faq[] = [
   },
   {
     question: "Where can I download the event brochure and post-show report?",
-    answer: "You can download the official 2026 Event Brochure and the 2025 Post-Show Report directly from our Event Documents section or request it via our About The Expo section."
+    answer: "You can download the official Event Brochure and the Post-Show Report directly from our Event Documents section or request it via our About The Expo section."
   },
   {
     question: "What were the results and statistics of the 2025 edition?",

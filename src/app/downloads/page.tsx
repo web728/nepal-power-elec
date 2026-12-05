@@ -11,7 +11,7 @@ const breadcrumbs = [{ label: "Downloads" }];
 
 export const metadata: Metadata = {
   title: { absolute: "Downloads | Nepal Electric, Power and Lights Expo 2026" },
-  description: "Download the official 2026 event brochure and 2025 post-show report.",
+  description: "Download the official event brochure and post-show report.",
   alternates: { canonical: "/downloads" },
 };
 
@@ -23,7 +23,7 @@ export default function DownloadsPage() {
       <Container as="section" className="py-12 sm:py-16">
         <div className="grid gap-6 md:grid-cols-2">
           <Card className="flex h-full flex-col">
-            <h2 className="text-xl font-semibold text-ink">2026 Event Brochure</h2>
+            <h2 className="text-xl font-semibold text-ink">Event Brochure</h2>
             <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">
               Download the official brochure for the fifth edition, including the event overview,
               principal industry sectors, exhibitor profile, visitor profile, dates and venue.
@@ -34,7 +34,7 @@ export default function DownloadsPage() {
                 variant="primary"
               >
                 <Download className="h-4 w-4" aria-hidden="true" />
-                Download 2026 Brochure
+                Download Brochure
               </Button>
               <Button href="/downloads/2026-event-brochure" variant="ghost">
                 View Details
@@ -43,7 +43,7 @@ export default function DownloadsPage() {
           </Card>
 
           <Card className="flex h-full flex-col">
-            <h2 className="text-xl font-semibold text-ink">2025 Post-Show Report</h2>
+            <h2 className="text-xl font-semibold text-ink">Post-Show Report</h2>
             <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">
               Download the  report for the fourth edition, including reported
               participation figures, visitor analysis, survey findings, photographs and media

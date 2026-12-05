@@ -156,7 +156,7 @@ export default function WhyExhibitPage() {
             </Button>
             <Button href="/downloads/2026-event-brochure" variant="ghost">
               <Download className="mr-2 h-4 w-4 text-sky" />
-              <span>Download 2026 Brochure</span>
+              <span>Download Brochure</span>
             </Button>
           </div>
         </div>

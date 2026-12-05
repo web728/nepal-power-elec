@@ -441,7 +441,7 @@ export function OrganizersSection({
           <div className="mb-10 sm:mb-20">
             <div className="anim-media-head text-center">
               <SectionHeading
-                eyebrow="Partners"
+                // eyebrow="Partners"
                 title="Media Partners"
                 align="center"
                 className="mx-auto"

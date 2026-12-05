@@ -18,13 +18,13 @@ if (typeof window !== "undefined") {
 
 const downloads = [
   {
-    title: "2026 Event Brochure",
+    title: "Event Brochure",
     description: `Full details on the ${siteConfig.dates.display} edition, including sectors, venue and participation information.`,
     href: "/downloads/2026-event-brochure",
     event: AnalyticsEvents.BROCHURE_DOWNLOAD,
   },
   {
-    title: "2026 Post-Show Report",
+    title: "Post-Show Report",
     description: "Highlights, participation insights and visitor findings from the 4th edition held in 2025.",
     href: "/downloads/2025-post-show-report",
     event: AnalyticsEvents.REPORT_DOWNLOAD,

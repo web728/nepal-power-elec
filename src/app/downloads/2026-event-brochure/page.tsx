@@ -10,7 +10,7 @@ import { FileText, Zap, ArrowRight, Layers } from "lucide-react";
 
 const breadcrumbs = [
   { label: "Downloads", href: "/downloads" }, 
-  { label: "2026 Event Brochure" }
+  { label: "Event Brochure" }
 ];
 
 const brochureSectors = [
@@ -23,7 +23,7 @@ const brochureSectors = [
 ];
 
 export const metadata: Metadata = {
-  title: { absolute: "2026 Event Brochure | Nepal Electric, Power and Lights Expo" },
+  title: { absolute: "Event Brochure | Nepal Electric, Power and Lights Expo" },
   description:
     "Download the official brochure for the 5th Nepal Electric, Power and Lights International Expo 2026.",
   alternates: { canonical: "/downloads/2026-event-brochure" },
@@ -35,12 +35,12 @@ export default function BrochureDownloadPage() {
       <BreadcrumbJsonLd
         items={[
           { label: "Downloads", href: "/downloads" },
-          { label: "2026 Event Brochure", href: "/downloads/2026-event-brochure" },
+          { label: "Event Brochure", href: "/downloads/2026-event-brochure" },
         ]}
       />
       
       <PageHero 
-        title="Download Official 2026 Event Brochure" 
+        title="Download Official Event Brochure" 
         breadcrumbs={breadcrumbs} 
       />
 

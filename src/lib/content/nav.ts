@@ -65,8 +65,8 @@ export const mainNav: NavItem[] = [
     label: "Downloads",
     href: "/downloads",
     children: [
-      { label: "2026 Event Brochure", href: "/downloads/2026-event-brochure" },
-      { label: "2025 Post-Show Report", href: "/downloads/2025-post-show-report" },
+      { label: "Event Brochure", href: "/downloads/2026-event-brochure" },
+      { label: "Post-Show Report", href: "/downloads/2025-post-show-report" },
     ],
   },
   { label: "Contact", href: "/contact" },

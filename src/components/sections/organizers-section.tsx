@@ -71,13 +71,13 @@ const supportedByLogos: PartnerLogo[] = [
     url: "https://ncc.org.np/",
     scale: 1.1,
   },
-  // {
-  //   id: 3,
-  //   name: "NEPAL ENGINEER’S ASSOCIATION",
-  //   src: "/logo/nepal-logo.png",
-  //   url: "https://www.neanepal.org.np/",
-  //   scale: 1,
-  // },
+  {
+    id: 3,
+    name: "NEPAL ENGINEER’S ASSOCIATION",
+    src: "/logo/nepal-logo.png",
+    url: "https://www.neanepal.org.np/",
+    scale: 1,
+  },
   {
     id: 4,
     name: "INDEPENDENT POWER PRODUCERS’ ASSOCIATION, NEPAL",
@@ -391,8 +391,8 @@ export function OrganizersSection({
               />
             </div>
 
-            {/* Logo Grid - 3 columns for desktop/tablet, 2 for mobile */}
-            <div className="mx-auto mt-6 sm:mt-10 grid max-w-3xl grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:gap-6">
+            {/* Flex layout -> 7 logos: 4 top + 3 bottom (centered) on sm/desktop, 2 per row on mobile (last one centered) */}
+            <div className="mx-auto mt-6 sm:mt-10 flex max-w-6xl flex-wrap items-stretch justify-center gap-3 sm:gap-4 lg:gap-5">
               {supportedByLogos.map((logo) => {
                 const isLink = Boolean(logo.url);
                 const CardWrapper = isLink ? "a" : "div";
@@ -409,10 +409,10 @@ export function OrganizersSection({
                   <CardWrapper
                     key={logo.id}
                     {...wrapperProps}
-                    className="anim-patron-card group col-span-1 flex flex-col items-center justify-between rounded-xl border border-slate-200/80 bg-white p-3 sm:p-4 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-teal-500/40 hover:shadow-md"
+                    className="anim-patron-card group flex min-w-0 shrink-0 grow-0 basis-[calc(50%-0.4rem)] sm:basis-[calc(25%-0.75rem)] lg:basis-[calc(25%-0.95rem)] flex-col items-center rounded-xl border border-slate-200/80 bg-white p-3 sm:p-4 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-teal-500/40 hover:shadow-md"
                   >
                     {/* Image Wrapper */}
-                    <div className="relative flex h-16 sm:h-20 w-full items-center justify-center p-1">
+                    <div className="relative flex h-16 sm:h-20 w-full shrink-0 items-center justify-center p-1">
                       <Image
                         src={logo.src}
                         alt={logo.name}
@@ -421,14 +421,16 @@ export function OrganizersSection({
                         style={{
                           transform: `scale(${logo.scale ?? 1})`,
                         }}
-                        sizes="(max-width: 640px) 40vw, (max-width: 1024px) 30vw, 200px"
+                        sizes="(max-width: 640px) 40vw, (max-width: 1024px) 25vw, 260px"
                       />
                     </div>
 
-                    {/* Text Name below Image */}
-                    <span className="mt-2 text-center text-xs font-semibold uppercase tracking-wider text-slate-700 group-hover:text-teal-600 line-clamp-2">
-                      {logo.name}
-                    </span>
+                    {/* Full name: fills remaining space & centered vertically -> no ugly bottom gap */}
+                    <div className="mt-2 flex w-full flex-1 items-center justify-center">
+                      <span className="w-full break-words text-center text-[10px] font-semibold uppercase leading-snug tracking-normal text-slate-700 group-hover:text-teal-600 sm:text-[11px] lg:text-xs">
+                        {logo.name}
+                      </span>
+                    </div>
                   </CardWrapper>
                 );
               })}

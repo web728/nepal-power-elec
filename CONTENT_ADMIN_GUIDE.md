@@ -28,8 +28,8 @@ existing items follow a strict "no unconfirmed information" rule (see FILE_INVEN
 ## 3. Uploading documents (brochure, reports)
 
 Official PDFs live in `public/downloads/`. To replace the brochure or post-show report: give the new PDF
-the exact same filename as the current one (`Nepal-Electric-Power-Lights-Expo-2026-Brochure.pdf` or
-`Nepal-Electric-Power-Lights-Expo-2025-Post-Show-Report.pdf`), replace the file in that folder, and
+the exact same filename as the current one (`Nepal-Electric-Power-And-Lights-International-Expo-2026-Brochure.pdf` or
+`Nepal-Electric-Power-And-Lights-International-Expo-2025-Post-Show-Report.pdf`), replace the file in that folder, and
 redeploy. Do not change the filename unless you also update the links on `/downloads`,
 `/downloads/2026-event-brochure`, and `/downloads/2025-post-show-report`.
 
@@ -57,6 +57,7 @@ email's recipient list simultaneously — there is no need to hunt for the same 
 ## 7. Managing form submissions (via `/admin`)
 
 Once Supabase is connected and you have an admin account:
+
 1. Sign in at `/login`.
 2. Go to `/admin` — you'll see a card for each of the six form types (Exhibitor Enquiries, Visitor
    Registrations, Media Enquiries, Contact Enquiries, Newsletter Subscribers, Accessibility Feedback).

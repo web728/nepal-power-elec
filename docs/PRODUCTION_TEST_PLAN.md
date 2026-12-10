@@ -30,6 +30,7 @@ for path in / /about-the-expo /event-history /organizers /venue /faq /why-exhibi
   echo "$code  $path"
 done
 ```
+
 Expect `200` for every path above. (`/admin`, `/dashboard`, `/login` are excluded from this list since
 they render a "not configured"/access-gated state by design until Supabase is connected — see
 `SUPABASE_SETUP_GUIDE.md`.)
@@ -37,6 +38,7 @@ they render a "not configured"/access-gated state by design until Supabase is co
 ## 4. All six forms
 
 For each of Book a Stand, Register to Visit, Media Enquiry, Contact, Newsletter, Accessibility Feedback:
+
 1. Submit with an invalid field (e.g. empty required field) — confirm the exact approved error copy
    appears inline and the field is focused (see `docs/FORM_TABLE.md` for exact validation messages).
 2. Submit a fully valid submission — confirm the exact approved confirmation copy and a reference number
@@ -64,9 +66,10 @@ forms (Newsletter sends a subscription-confirmation email instead).
 ## 8. PDF downloads
 
 ```bash
-curl -sI "<URL>/downloads/Nepal-Electric-Power-Lights-Expo-2026-Brochure.pdf" | head -5
-curl -sI "<URL>/downloads/Nepal-Electric-Power-Lights-Expo-2025-Post-Show-Report.pdf" | head -5
+curl -sI "<URL>/downloads/Nepal-Electric-Power-And-Lights-International-Expo-2026-Brochure.pdf" | head -5
+curl -sI "<URL>/downloads/Nepal-Electric-Power-And-Lights-International-Expo-2025-Post-Show-Report.pdf" | head -5
 ```
+
 Expect `200 OK` and `Content-Type: application/pdf` for both. Open each in a browser — confirm it opens
 without corruption and the title bar/metadata is readable.
 
@@ -90,6 +93,7 @@ Visit `<URL>/search`, submit any query — confirm the honest "No results were f
 ```bash
 curl -s -o /dev/null -w "%{http_code}\n" "<URL>/this-page-does-not-exist-12345"
 ```
+
 Expect `404`. Visit it in a browser — confirm the custom not-found page (not a generic server error)
 renders with working "Return to Home" / "Contact Us" links.
 
@@ -98,6 +102,7 @@ renders with working "Return to Home" / "Contact Us" links.
 ```bash
 curl -s "<URL>/sitemap.xml" | head -20
 ```
+
 Confirm valid XML, and that `<loc>` values use your real production domain (not a placeholder or a
 Vercel preview URL) — this depends on `NEXT_PUBLIC_SITE_URL` being set correctly (see
 `docs/VERCEL_DEPLOYMENT_GUIDE.md`).
@@ -107,6 +112,7 @@ Vercel preview URL) — this depends on `NEXT_PUBLIC_SITE_URL` being set correct
 ```bash
 curl -s "<URL>/robots.txt"
 ```
+
 Confirm it disallows `/admin`, `/dashboard`, `/login`, `/search`, `/api`, and references the correct
 sitemap URL.
 
@@ -120,6 +126,7 @@ production URL for that page (see `docs/ROUTE_TABLE.md` for the expected canonic
 ```bash
 curl -s "<URL>/" | grep -oE '<meta property="og:[^>]*>'
 ```
+
 Confirm `og:title`, `og:description`, `og:url`, `og:type` are present and accurate. Visit
 `<URL>/opengraph-image` directly — confirm it renders a 1200×630 image with the event name/date/venue.
 
@@ -128,6 +135,7 @@ Confirm `og:title`, `og:description`, `og:url`, `og:type` are present and accura
 ```bash
 curl -s "<URL>/" | grep -oE '<script type="application/ld\+json">.*?</script>'
 ```
+
 Paste each block into [Google's Rich Results Test](https://search.google.com/test/rich-results) (or
 validate JSON syntax locally first with `python3 -m json.tool`) — confirm no errors. Expect Organization
 ×3, Event on the homepage; add BreadcrumbList/FAQPage on pages like `/faq`.
@@ -167,6 +175,7 @@ organizer cards stack (never a horizontal carousel) on mobile.
 ```bash
 curl -sI "<URL>/" | grep -iE "content-security-policy|x-frame-options|x-content-type-options|strict-transport-security|referrer-policy|permissions-policy"
 ```
+
 Confirm all 6 headers are present (see `next.config.ts` for the exact expected values) and that the CSP
 does **not** contain `unsafe-eval` on the production domain (dev-only — see
 `docs/VERCEL_DEPLOYMENT_GUIDE.md`'s "Known cosmetic-only item").
@@ -180,6 +189,7 @@ for i in 1 2 3 4 5 6; do
     -d '{"fullName":"Rate Test","email":"rate@example.com","country":"Nepal","enquiryType":"General enquiry","subject":"test","message":"test","privacyConsent":true}'
 done
 ```
+
 Expect the first 5 requests to return `200` (or `400`/`409` if validation/duplicate logic kicks in first)
 and the 6th to return `429` within the same 60-second window.
 
@@ -218,36 +228,36 @@ go-live, not for the first time during an actual incident.
 
 ## Summary sign-off table
 
-| # | Area | Result | Notes |
-|---|---|---|---|
-| 1 | Homepage | ☐ | |
-| 2 | Navigation | ☐ | |
-| 3 | All 49 routes | ☐ | |
-| 4 | 6 forms | ☐ | |
-| 5 | Database insertion | ☐ | Requires Supabase connected |
-| 6 | Organizer emails | ☐ | Requires Resend connected |
-| 7 | Submitter emails | ☐ | Requires Resend connected |
-| 8 | PDF downloads | ☐ | |
-| 9 | Cookie preferences | ☐ | |
-| 10 | Search | ☐ | |
-| 11 | 404 | ☐ | |
-| 12 | Sitemap | ☐ | |
-| 13 | robots.txt | ☐ | |
-| 14 | Canonical URLs | ☐ | |
-| 15 | Open Graph | ☐ | |
-| 16 | JSON-LD | ☐ | |
-| 17 | Mobile menu | ☐ | |
-| 18 | Keyboard nav | ☐ | |
-| 19 | Screen-reader landmarks | ☐ | |
-| 20 | Color contrast | ☐ | |
-| 21 | Responsive layouts | ☐ | |
-| 22 | Security headers | ☐ | |
-| 23 | Rate limiting | ☐ | |
-| 24 | Spam protection | ☐ | |
-| 25 | Admin auth | ☐ | Requires Supabase connected |
-| 26 | CMS editing | ☐ | Requires Supabase connected |
-| 27 | Enquiry export | ☐ | Requires Supabase connected |
-| 28 | Backup/restore | ☐ | Requires Supabase connected |
+| #   | Area                    | Result | Notes                       |
+| --- | ----------------------- | ------ | --------------------------- |
+| 1   | Homepage                | ☐      |                             |
+| 2   | Navigation              | ☐      |                             |
+| 3   | All 49 routes           | ☐      |                             |
+| 4   | 6 forms                 | ☐      |                             |
+| 5   | Database insertion      | ☐      | Requires Supabase connected |
+| 6   | Organizer emails        | ☐      | Requires Resend connected   |
+| 7   | Submitter emails        | ☐      | Requires Resend connected   |
+| 8   | PDF downloads           | ☐      |                             |
+| 9   | Cookie preferences      | ☐      |                             |
+| 10  | Search                  | ☐      |                             |
+| 11  | 404                     | ☐      |                             |
+| 12  | Sitemap                 | ☐      |                             |
+| 13  | robots.txt              | ☐      |                             |
+| 14  | Canonical URLs          | ☐      |                             |
+| 15  | Open Graph              | ☐      |                             |
+| 16  | JSON-LD                 | ☐      |                             |
+| 17  | Mobile menu             | ☐      |                             |
+| 18  | Keyboard nav            | ☐      |                             |
+| 19  | Screen-reader landmarks | ☐      |                             |
+| 20  | Color contrast          | ☐      |                             |
+| 21  | Responsive layouts      | ☐      |                             |
+| 22  | Security headers        | ☐      |                             |
+| 23  | Rate limiting           | ☐      |                             |
+| 24  | Spam protection         | ☐      |                             |
+| 25  | Admin auth              | ☐      | Requires Supabase connected |
+| 26  | CMS editing             | ☐      | Requires Supabase connected |
+| 27  | Enquiry export          | ☐      | Requires Supabase connected |
+| 28  | Backup/restore          | ☐      | Requires Supabase connected |
 
 Items 5-7, 25-28 cannot be completed until Supabase and Resend are connected to a real project (see
 `SUPABASE_SETUP_GUIDE.md`, `RESEND_SETUP_GUIDE.md`) — everything else can be tested against any deployed

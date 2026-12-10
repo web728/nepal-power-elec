@@ -3,7 +3,10 @@
 import { useState, useRef, type FormEvent } from "react";
 import Link from "next/link";
 import ReCAPTCHA from "react-google-recaptcha";
-import { postShowReportSchema, type PostShowReportInput } from "@/lib/validations/forms";
+import {
+  postShowReportSchema,
+  type PostShowReportInput,
+} from "@/lib/validations/forms";
 import { TextField, CheckboxField } from "@/components/ui/form-fields";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/components/ui/toast";
@@ -35,7 +38,10 @@ export function PostShowReportForm() {
   const recaptchaRef = useRef<ReCAPTCHA>(null);
   const { showToast } = useToast();
 
-  function update<K extends keyof PostShowReportInput>(key: K, value: PostShowReportInput[K]) {
+  function update<K extends keyof PostShowReportInput>(
+    key: K,
+    value: PostShowReportInput[K],
+  ) {
     setValues((prev) => ({ ...prev, [key]: value }));
   }
 
@@ -77,7 +83,9 @@ export function PostShowReportForm() {
         body: JSON.stringify({
           ...result.data,
           recaptchaToken: captchaToken,
-          [HONEYPOT_FIELD]: (document.getElementById(HONEYPOT_FIELD) as HTMLInputElement)?.value ?? "",
+          [HONEYPOT_FIELD]:
+            (document.getElementById(HONEYPOT_FIELD) as HTMLInputElement)
+              ?.value ?? "",
         }),
       });
 
@@ -85,8 +93,9 @@ export function PostShowReportForm() {
         setSubmitError(true);
         const body = await res.json().catch(() => null);
         showToast(
-          body?.error || "Submission failed. Please check the fields and try again.",
-          "error"
+          body?.error ||
+            "Submission failed. Please check the fields and try again.",
+          "error",
         );
         recaptchaRef.current?.reset();
         setCaptchaToken(null);
@@ -96,13 +105,16 @@ export function PostShowReportForm() {
       const data = await res.json();
       setDownloadUrl(data.downloadUrl);
       showToast("Verification successful! Your download is ready.", "success");
-      trackEvent(AnalyticsEvents.CONTACT_SUBMIT, { category: "PostShowReport" });
+      trackEvent(AnalyticsEvents.CONTACT_SUBMIT, {
+        category: "PostShowReport",
+      });
 
       // Auto trigger download
       if (data.downloadUrl) {
         const link = document.createElement("a");
         link.href = data.downloadUrl;
-        link.download = "Nepal-Electric-Power-Lights-Expo-2025-Post-Show-Report.pdf";
+        link.download =
+          "Nepal-Electric-Power-And-Lights-International-Expo-2025-Post-Show-Report.pdf";
         link.target = "_blank";
         document.body.appendChild(link);
         link.click();
@@ -122,16 +134,35 @@ export function PostShowReportForm() {
     return (
       <div className="rounded-2xl border border-emerald-300 bg-white p-8 text-center shadow-lg">
         <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
-          <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+          <svg
+            className="h-6 w-6"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            strokeWidth={2.5}
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="M5 13l4 4L19 7"
+            />
           </svg>
         </div>
-        <p className="text-sm font-bold uppercase tracking-wider text-emerald-600">Report Unlocked</p>
+        <p className="text-sm font-bold uppercase tracking-wider text-emerald-600">
+          Report Unlocked
+        </p>
         <p className="mt-3 text-base leading-relaxed text-slate-800">
-          Thank you for registering. Your download should begin automatically. If it didn&apos;t start, click the button below.
+          Thank you for registering. Your download should begin automatically.
+          If it didn&apos;t start, click the button below.
         </p>
         <div className="mt-6 flex justify-center">
-          <Button href={downloadUrl} target="_blank" rel="noopener noreferrer" variant="primary" size="lg">
+          <Button
+            href={downloadUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            variant="primary"
+            size="lg"
+          >
             Download Post-Show Report (PDF)
           </Button>
         </div>
@@ -145,15 +176,22 @@ export function PostShowReportForm() {
         Fill Details to Download Report
       </h3>
       <p className="mb-6 text-sm text-slate-600">
-        Please complete the brief form below to get instant access to the official post-show report.
+        Please complete the brief form below to get instant access to the
+        official post-show report.
       </p>
 
       <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
         <HoneypotField />
 
         {submitError && (
-          <div role="alert" className="flex items-center gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700">
-            <span>The form could not be submitted. Please check the fields and try again.</span>
+          <div
+            role="alert"
+            className="flex items-center gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700"
+          >
+            <span>
+              The form could not be submitted. Please check the fields and try
+              again.
+            </span>
           </div>
         )}
 
@@ -202,7 +240,7 @@ export function PostShowReportForm() {
 
         <TextField
           id="company"
-           required
+          required
           label="Company / Organization"
           placeholder="e.g. Acme Corp"
           value={values.company}
@@ -219,7 +257,10 @@ export function PostShowReportForm() {
           label={
             <span className="text-xs text-slate-600">
               I agree to the{" "}
-              <Link href="/privacy-policy" className="font-semibold text-blue-600 underline">
+              <Link
+                href="/privacy-policy"
+                className="font-semibold text-blue-600 underline"
+              >
                 Privacy Policy
               </Link>{" "}
               and allow sending event details.
@@ -235,13 +276,18 @@ export function PostShowReportForm() {
                 sitekey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY}
                 onChange={(token) => {
                   setCaptchaToken(token);
-                  if (token) setErrors((prev) => ({ ...prev, recaptcha: undefined }));
+                  if (token)
+                    setErrors((prev) => ({ ...prev, recaptcha: undefined }));
                 }}
                 onExpired={() => setCaptchaToken(null)}
               />
             </div>
           )}
-          {errors.recaptcha && <p className="mt-1 text-xs font-semibold text-red-500">{errors.recaptcha}</p>}
+          {errors.recaptcha && (
+            <p className="mt-1 text-xs font-semibold text-red-500">
+              {errors.recaptcha}
+            </p>
+          )}
         </div>
 
         <Button

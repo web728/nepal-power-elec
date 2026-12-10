@@ -30,8 +30,8 @@ configuration beyond what's already committed to this repository.
 - **Open Graph URLs / dynamic OG image**: `src/app/opengraph-image.tsx` generates a 1200×630 image at
   request time with zero external dependencies (pure `ImageResponse` JSX) — works identically on Vercel's
   Edge/Node runtime with no extra config.
-- **PDF download URLs**: `/downloads/Nepal-Electric-Power-Lights-Expo-2026-Brochure.pdf` and
-  `/downloads/Nepal-Electric-Power-Lights-Expo-2025-Post-Show-Report.pdf` are static files under
+- **PDF download URLs**: `/downloads/Nepal-Electric-Power-And-Lights-International-Expo-2026-Brochure.pdf` and
+  `/downloads/Nepal-Electric-Power-And-Lights-International-Expo-2025-Post-Show-Report.pdf` are static files under
   `public/downloads/` — served as-is by Vercel's CDN, no configuration needed.
 - **Image configuration**: all images are local (`public/images/...`), so no `next.config.ts`
   `images.remotePatterns` entries are needed — nothing external to allow-list.
@@ -48,14 +48,17 @@ configuration beyond what's already committed to this repository.
 ### 1. GitHub repository creation
 
 If the code isn't already in a Git remote:
+
 ```bash
 cd "path/to/nepal-power-elec-expo-2026"
 git init                    # skip if already initialized
 git add -A
 git commit -m "Initial commit"
 ```
+
 Create an empty repository on [github.com/new](https://github.com/new) (recommend **private** — set to
 public later only if/when the organizers want the source visible), then:
+
 ```bash
 git remote add origin https://github.com/<your-org>/<repo-name>.git
 git branch -M main
@@ -113,6 +116,7 @@ domain.
 ### 10. Deployment verification
 
 After DNS/SSL settle:
+
 1. Visit the real domain — confirm the homepage loads, HTTPS padlock shows, no console errors.
 2. `curl -I https://<yourdomain>/` — confirm the security headers from `next.config.ts` are present.
 3. `curl https://<yourdomain>/robots.txt` and `curl https://<yourdomain>/sitemap.xml` — confirm they
@@ -125,6 +129,7 @@ After DNS/SSL settle:
 ### 11. Rollback procedure
 
 Vercel keeps every previous deployment. If a new deploy breaks something:
+
 1. Go to the project's **Deployments** tab.
 2. Find the last known-good deployment.
 3. Click the **⋯** menu → **Promote to Production** (instantly repoints the production domain at that

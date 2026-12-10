@@ -79,7 +79,7 @@ export async function POST(request: Request) {
       country: parsed.data.country,
     });
 
-    const downloadUrl = "/downloads/Nepal-Electric-Power-Lights-Expo-2025-Post-Show-Report.pdf";
+    const downloadUrl = "/downloads/Nepal-Electric-Power-And-Lights-International-Expo-2025-Post-Show-Report.pdf";
 
     // 2. Send PDF link to user (Needed for file download fulfillment)
     const ack = postShowReportAckEmail(referenceNumber, downloadUrl);

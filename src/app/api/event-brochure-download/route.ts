@@ -79,7 +79,7 @@ export async function POST(request: Request) {
       country: parsed.data.country,
     });
 
-    const downloadUrl = "/downloads/Nepal-Electric-Power-Lights-Expo-2026-Brochure.pdf";
+    const downloadUrl = "/downloads/Nepal-Electric-Power-And-Lights-International-Expo-2026-Brochure.pdf";
 
     // 2. Send Notification ONLY to Admin Emails (User email acknowledgement removed)
     const notification = organizerNotificationEmail({

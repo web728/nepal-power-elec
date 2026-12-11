@@ -62,7 +62,7 @@ const supportedByLogos: PartnerLogo[] = [
     name: "NEPAL Electricity Authority",
     src: "/logo/nea-logo.png",
     url: "https://nea.org.np/en",
-    scale: 1.1,
+    scale: 1,
   },
   {
     id: 2,
@@ -105,6 +105,13 @@ const supportedByLogos: PartnerLogo[] = [
     src: "/logo/01.png",
     url: "https://ideanp.com/",
     scale: 0.7,
+  },
+   {
+    id: 8,
+    name: "THE MAHARASHTRA SOLAR MANUFACTURES ASSOCIATION",
+    src: "/logo/masma.webp",
+    url: "https://www.masma.in/",
+    scale: 0.9,
   },
 ];
 

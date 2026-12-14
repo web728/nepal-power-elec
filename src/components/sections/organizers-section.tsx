@@ -47,7 +47,7 @@ const concurrentShowLogos = [
 // ========================================================
 // 0. PARTICIPANTS LOGOS (Artboard-1.png -> Artboard-20.png)
 // ========================================================
-const participantLogos = Array.from({ length: 20 }, (_, i) => ({
+const participantLogos = Array.from({ length: 32 }, (_, i) => ({
   id: i + 1,
   name: `Participant ${i + 1}`,
   src: `/logo/Artboard-${i + 1}.png`,

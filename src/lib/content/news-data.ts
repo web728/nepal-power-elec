@@ -150,6 +150,9 @@ export const pressAssets: PressAsset[] = [
 
 export const mediaCoverage: MediaItem[] = [
   // Existing Media Items
+   { title: "नेपाल इलेक्ट्रिक, पावर, लाइट तथा नेपाल रिनीउएबल इनर्जी अन्तर्राष्ट्रिय प्रदर्शनी २०८३ आयोजना हुँदै", source: "Hamro Artha", href: "https://hamroartha.com/news/137985" },
+  { title: "शुक्रबारदेखि भृकुटीमण्डपमा ऊर्जा तथा विद्युतीय अन्तर्राष्ट्रिय प्रदर्शनी आयोजना हुँदै", source: "KTM Voice", href: "https://www.ktmvoice.com/main-news/125301.html/" },
+  { title: "नेपाल इलेक्ट्रिक, पावर, लाइट तथा रिनीउएबल इनर्जी प्रदर्शनी सम्बन्धी समाचार", source: "Bikash News", href: "https://www.bikashnews.com/story/580599/" },
   { title: "भृकुटीमण्डपमा विद्युत् र इलेक्ट्रोनिक्सको अन्तर्राष्ट्रिय प्रदर्शनी हुने", source: "Kantipur Press", href: "https://kantipurpress.com/2026/3912/" },
   { title: "नेपाल इलेक्ट्रिक, पावर, लाइट तथा नेपाल कन्ज्युमर इलेक्ट्रोनिक्स एण्ड होम अप्लायन्सेस अन्तर्राष्ट्रिय प्रदर्शनी २०८३ आयोजना हुँदै", source: "Banijya Post", href: "https://banijyapost.com/news/electronic-expo" },
   { title: "भदौ १९ देखि काठमाडौंमा विद्युत् तथा इलेक्ट्रोनिक्स प्रदर्शनी", source: "Britant News", href: "https://britantnews.com/2026/08/20/48945/electrical-and-electronics-exhibition-in-kathmandu-from-bhadra-19/" },

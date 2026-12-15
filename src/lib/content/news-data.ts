@@ -16,6 +16,25 @@ export type PressAsset = {
 };
 
 export const pressAssets: PressAsset[] = [
+  // 🆕 LATEST PDFs (Dec 2026) — shown first
+  {
+    id: "pdf-5",
+    title: "Naya Patrika Coverage",
+    size: "3.0 MB PDF",
+    href: "/media/naya-patrika-coverage.pdf",
+    type: "pdf",
+    description: "Naya Patrika newspaper coverage regarding the 5th Nepal Electric, Power and Lights International Expo 2026.",
+  },
+  {
+    id: "pdf-4",
+    title: "Shaurya Dainik Coverage",
+    size: "3.0 MB PDF",
+    href: "/media/shaurya-dainik-coverage.pdf",
+    type: "pdf",
+    description: "Shaurya Dainik newspaper coverage regarding the 5th Nepal Electric, Power and Lights International Expo 2026.",
+  },
+
+  // Older PDFs
   {
     id: "pdf-1",
     title: "NewsPaper Coverage",
@@ -40,6 +59,37 @@ export const pressAssets: PressAsset[] = [
     type: "pdf",
     description: "News paper coverage regarding the 5th Nepal Electric, Power and Lights International Expo 2026.",
   },
+
+  // 🆕 LATEST IMAGES (Dec 2026) — shown first
+  {
+    id: "img-15",
+    title: "Latest News Clipping",
+    size: "2.0 MB JPG",
+    href: "/media/news-dec-3.jpeg",
+    previewUrl: "/media/news-dec-3.jpeg",
+    type: "image",
+    description: "Latest press clipping covering the Nepal Electric, Power & Lights Expo 2026.",
+  },
+  {
+    id: "img-14",
+    title: "Latest News Clipping",
+    size: "2.0 MB JPG",
+    href: "/media/news-dec-2.jpeg",
+    previewUrl: "/media/news-dec-2.jpeg",
+    type: "image",
+    description: "Latest press clipping covering the Nepal Electric, Power & Lights Expo 2026.",
+  },
+  {
+    id: "img-13",
+    title: "Latest News Clipping",
+    size: "2.0 MB JPG",
+    href: "/media/news-dec-1.jpeg",
+    previewUrl: "/media/news-dec-1.jpeg",
+    type: "image",
+    description: "Latest press clipping covering the Nepal Electric, Power & Lights Expo 2026.",
+  },
+
+  // Older images
   {
     id: "img-1",
     title: "Official Expo HD Banner",
@@ -48,7 +98,8 @@ export const pressAssets: PressAsset[] = [
     previewUrl: "/media/nepal-electric-power-and-lights.jpeg",
     type: "image",
     description: "High-resolution main poster image for news publishing.",
-  }, {
+  },
+  {
     id: "img-2",
     title: "Official Expo HD Banner",
     size: "1.8 MB JPG",
@@ -56,43 +107,26 @@ export const pressAssets: PressAsset[] = [
     previewUrl: "/media/nepal-electric-power-lights-expo.jpeg",
     type: "image",
     description: "High-resolution main poster image for news publishing.",
-  }, {
+  },
+  {
     id: "img-3",
     title: "Official Expo HD Banner",
     size: "1.8 MB JPG",
-    href:  "/media/nepal-electric-power-lights-expo-2026.jpeg",
+    href: "/media/nepal-electric-power-lights-expo-2026.jpeg",
     previewUrl: "/media/nepal-electric-power-lights-expo-2026.jpeg",
     type: "image",
     description: "High-resolution main poster image for news publishing.",
   },
-//    {
-//     id: "img-4",
-//     title: "Official Expo HD Banner",
-//     size: "1.8 MB JPG",
-//     href: "/media/nepal-electric-power-lights-expo-news.jpeg",
-//     previewUrl: "/media/nepal-electric-power-lights-expo-news.jpeg",
-//     type: "image",
-//     description: "High-resolution main poster image for news publishing.",
-//   }, 
-//   {
-//     id: "img-5",
-//     title: "Official Expo HD Banner",
-//     size: "1.8 MB JPG",
-//     href: "/media/nepal-power-elec.jpeg",
-//     previewUrl: "/media/nepal-power-elec.jpeg",
-//     type: "image",
-//     description: "High-resolution main poster image for news publishing.",
-//   },
   {
     id: "img-6",
     title: "Inauguration Stage Visual",
     size: "2.1 MB JPG",
-    href:  "/media/nepal-power-expo-news.jpeg",
-     previewUrl: "/media/nepal-power-expo-news.jpeg",
-   
+    href: "/media/nepal-power-expo-news.jpeg",
+    previewUrl: "/media/nepal-power-expo-news.jpeg",
     type: "image",
     description: "Official stage setup photo with event branding.",
-  },{
+  },
+  {
     id: "img-7",
     title: "Inauguration Stage Visual",
     size: "2.1 MB JPG",
@@ -149,8 +183,22 @@ export const pressAssets: PressAsset[] = [
 ];
 
 export const mediaCoverage: MediaItem[] = [
+  // 🆕 LATEST (Dec 2026) — shown first
+  { title: "भदौमा स्थगित भएको नेपाल इलेक्ट्रिक, पावर, लाइट तथा रिनिउएबल इनर्जी अन्तर्राष्ट्रिय प्रदर्शनी पुनः आयोजना हुँदै", source: "Annapurna Post", href: "https://annapurnapost.com/story/513279/" },
+  { title: "Nepal Electric, Power, Light & Renewable Energy Expo 2026 to begin this Friday", source: "Makalu Khabar", href: "https://english.makalukhabar.com/nepal-electric-power-light-and-renewable-energy-expo-2026-to-begin-this-friday/" },
+  { title: "नेपाल इलेक्ट्रिक, पावर, लाइट तथा रिनिउएबल इनर्जी प्रदर्शनी काठमाडौंमा हुँदै", source: "Corporate Nepal", href: "https://www.corporatenepal.com/story/290180" },
+  { title: "विद्युत् तथा ऊर्जा अन्तर्राष्ट्रिय प्रदर्शनी काठमाडौंमा हुँदै", source: "Himal Press", href: "https://himalpress.com/2026/12/in-kathmandu/" },
+  { title: "नेपाल इलेक्ट्रिक, पावर, लाइट तथा रिनिउएबल इनर्जी प्रदर्शनी सम्बन्धी समाचार", source: "Nepal Live", href: "https://nepallive.com/story/354262" },
+  { title: "नेपाल इलेक्ट्रिक, पावर, लाइट प्रदर्शनी आयोजना हुँदै", source: "Hulak Sanchar", href: "https://www.hulaksanchar.com/2026/12/14/13/126764/" },
+  { title: "नेपाल इलेक्ट्रिक, पावर, लाइट प्रदर्शनी सम्बन्धी आधिकारिक अपडेट", source: "Facebook", href: "https://facebook.com/share/p/1KhY6JbPE3/?mibextid=wwXIfr" },
+  { title: "विद्युत् तथा ऊर्जा अन्तर्राष्ट्रिय प्रदर्शनी सम्बन्धी समाचार", source: "Corporate Samachar", href: "https://corporatesamachar.com/2026/12/94566/" },
+  { title: "भदौमा रोकिएको अन्तर्राष्ट्रिय ऊर्जा तथा विद्युत् प्रदर्शनी पुनः हुँदै", source: "Arthabazar", href: "https://arthabazar.com/137607" },
+  { title: "भदौमा रोकिएको अन्तर्राष्ट्रिय ऊर्जा तथा विद्युत् प्रदर्शनी पुनः आयोजना हुँदै", source: "Nagarik News", href: "https://nagariknews.com/economy/international-energy-and-power-exhibition-which-was-stopped-in-bhadra-due-t-10-79.html" },
+  { title: "नेपाल इलेक्ट्रिक, पावर, लाइट प्रदर्शनी सम्बन्धी समाचार", source: "Arthik Pati", href: "https://www.arthikpati.com/content/2026/12/14/153672" },
+  { title: "नेपाल इलेक्ट्रिक, पावर, लाइट प्रदर्शनी सम्बन्धी समाचार", source: "Aarthik Plus", href: "https://aarthikplus.com/2026/12/14/140759/" },
+
   // Existing Media Items
-   { title: "नेपाल इलेक्ट्रिक, पावर, लाइट तथा नेपाल रिनीउएबल इनर्जी अन्तर्राष्ट्रिय प्रदर्शनी २०८३ आयोजना हुँदै", source: "Hamro Artha", href: "https://hamroartha.com/news/137985" },
+  { title: "नेपाल इलेक्ट्रिक, पावर, लाइट तथा नेपाल रिनीउएबल इनर्जी अन्तर्राष्ट्रिय प्रदर्शनी २०८३ आयोजना हुँदै", source: "Hamro Artha", href: "https://hamroartha.com/news/137985" },
   { title: "शुक्रबारदेखि भृकुटीमण्डपमा ऊर्जा तथा विद्युतीय अन्तर्राष्ट्रिय प्रदर्शनी आयोजना हुँदै", source: "KTM Voice", href: "https://www.ktmvoice.com/main-news/125301.html/" },
   { title: "नेपाल इलेक्ट्रिक, पावर, लाइट तथा रिनीउएबल इनर्जी प्रदर्शनी सम्बन्धी समाचार", source: "Bikash News", href: "https://www.bikashnews.com/story/580599/" },
   { title: "भृकुटीमण्डपमा विद्युत् र इलेक्ट्रोनिक्सको अन्तर्राष्ट्रिय प्रदर्शनी हुने", source: "Kantipur Press", href: "https://kantipurpress.com/2026/3912/" },
@@ -193,7 +241,7 @@ export const mediaCoverage: MediaItem[] = [
   { title: "प्रदर्शनी सम्बन्धी आधिकारिक अपडेट (Official Notice)", source: "Facebook", href: "https://www.facebook.com/share/1E4A3Nvhe4/" },
   { title: "प्रदर्शनी सम्बन्धी आधिकारिक अपडेट (Official Notice)", source: "Jana Akash", href: "https://www.janaakash.com/2026/08/21/52544/" },
 
-  // 🆕 Newly Added Cleaned Media Items
+  // Earlier updates
   { title: "नेपाल इलेक्ट्रिक, पावर, लाइट तथा कन्ज्युमर इलेक्ट्रोनिक्स प्रदर्शनी सम्बन्धी समाचार", source: "Bizpati", href: "https://bizpati.com/2026/08/216518/" },
   { title: "इलेक्ट्रिक तथा इलेक्ट्रोनिक्स अन्तर्राष्ट्रिय प्रदर्शनी updates", source: "KTM Voice", href: "https://www.ktmvoice.com/news/116847.html/" },
   { title: "नेपाल इलेक्ट्रिक, पावर, लाइट तथा नेपाल कन्ज्युमर इलेक्ट्रोनिक्स प्रदर्शनी स्थगन/अपडेट", source: "Equity Nepal", href: "https://equitynepal.com/2026/08/30/99500/" },
